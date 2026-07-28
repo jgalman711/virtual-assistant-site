@@ -37,6 +37,15 @@ function hydrate() {
     watchCta.target = '_blank';
     watchCta.rel = 'noopener';
   }
+
+  const video = document.getElementById('teaser');
+  const videoFallback = document.getElementById('video-fallback');
+  if (video && videoFallback) {
+    video.addEventListener('error', () => {
+      video.hidden = true;
+      videoFallback.hidden = false;
+    });
+  }
 }
 
 if (document.readyState === 'loading') {

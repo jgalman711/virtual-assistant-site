@@ -15,7 +15,7 @@ h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 va
 p { margin: 0 0 var(--space-2); }
 
 a { color: var(--accent); }
-a:focus-visible, button:focus-visible, input:focus-visible {
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -145,6 +145,19 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 section { padding: var(--space-5) 0; border-bottom: 1px solid var(--line); }
 .premise, .gallery { background: var(--surface); }
 
+/* Reveal-on-scroll is opt-in via a class JS adds at load — without JS,
+   sections are plain visible content, never gated on a script running. */
+.js-reveal main > section {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js-reveal main > section.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal main > section { opacity: 1; transform: none; transition: none; }
+}
+
 /* ===== Hero ===== */
 
 .hero { padding-top: var(--space-4); }
@@ -164,6 +177,19 @@ section { padding: var(--space-5) 0; border-bottom: 1px solid var(--line); }
   aspect-ratio: 16 / 9;
   background: var(--surface-2);
   border-radius: var(--radius);
+}
+.video-fallback {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: var(--step-small);
 }
 
 /* ===== Premise ===== */
