@@ -1,0 +1,23 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Node — tooling only; the site itself has no runtime deps
+node_modules/
+npm-debug.log*
+
+# Video masters — encode these into assets/video/, don't commit the source.
+# See PLAN.md §6 before committing any video at all.
+*.mov
+*.mkv
+master.*
+assets/video/raw/
+
+# Local scratch
+*.log
+.tmp/
