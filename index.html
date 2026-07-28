@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Assistant — a graveyard-shift horror game</title>
+  <meta name="description" content="Maria works the overnight line for a US veterinary clinic from home outside Manila, studying for an entrance exam between calls. Five days. One chair.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0e13'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c2452f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- ================= NAV ================= -->
+  <header class="site-nav">
+    <div class="nav-inner">
+      <a class="wordmark" href="#top">VIRTUAL ASSISTANT</a>
+      <details class="nav-toggle">
+        <summary aria-label="Open menu">Menu</summary>
+        <nav class="nav-links" aria-label="Section index">
+          <a href="#premise">Premise</a>
+          <a href="#gameplay">Gameplay</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#follow">Follow</a>
+          <a class="btn btn-primary nav-cta" data-site="links.steam" href="#follow">Wishlist</a>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="top">
+      <div class="wrap">
+        <span class="eyebrow">BrightPaw Veterinary Clinic &middot; Overnight Line</span>
+        <h1 class="hero-title">VIRTUAL<br>ASSISTANT</h1>
+        <p class="hero-sub" data-site="game.tagline">The clinic closes at six. The calls don&rsquo;t.</p>
+        <p class="release-window" data-site="game.releaseWindow" data-site-optional></p>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" data-video-cta href="#teaser">&#9654; Watch the Teaser</a>
+          <a class="btn btn-ghost is-pending" data-site="links.steam" href="#follow">Wishlist</a>
+        </div>
+
+        <div class="video-block">
+          <video
+            id="teaser"
+            poster="assets/img/poster.webp"
+            controls
+            muted
+            loop
+            playsinline
+            preload="none">
+            <source src="assets/video/teaser.webm" type="video/webm">
+            <source src="assets/video/teaser.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PREMISE ================= -->
+    <section class="premise" id="premise">
+      <div class="wrap">
+        <span class="eyebrow">The Job</span>
+        <h2>Answer the phone. Study for the exam. Stay in the chair.</h2>
+        <p class="lede">Maria works the graveyard shift from home outside Manila &mdash; virtual dispatcher for BrightPaw Veterinary Clinic, a practice in the US, eleven time zones and one bad internet connection away. It&rsquo;s steady pay in a house that needs it, and flexible enough to study for the entrance exam that could get her somewhere better. Five days, one headset, and a phone that doesn&rsquo;t care what time it is where she&rsquo;s sitting. Vera &mdash; the clinic&rsquo;s AI assistant &mdash; routes every call through her setup and promises she&rsquo;s covering the parts Maria can&rsquo;t.</p>
+        <p class="lede-note">She is. Just not only the parts Maria thinks.</p>
+      </div>
+    </section>
+
+    <!-- ================= GAMEPLAY ================= -->
+    <section class="gameplay" id="gameplay">
+      <div class="wrap">
+        <span class="eyebrow">The Loop</span>
+        <h2>How the five days play out</h2>
+        <div class="card-grid">
+          <div class="card">
+            <span class="card-tag">Mobility</span>
+            <h3>Fixed to the chair</h3>
+            <p>No walking, no running &mdash; just the chair, the desk, and a slow 360&deg; swivel to check every corner of the room.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">Phone</span>
+            <h3>The calls keep coming</h3>
+            <p>Every ring is a choice. Answer wrong &mdash; or answer the wrong caller &mdash; and the shift gets longer.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">Exam</span>
+            <h3>Study for the entrance exam</h3>
+            <p>Ignore the textbook and her shot at something better goes with it. Ignore the desk and the shift falls apart around her.</p>
+          </div>
+          <div class="card">
+            <span class="card-tag">Ending</span>
+            <h3>Three ways this can go</h3>
+            <p>Keep the job. Pass the entrance exam. Or don&rsquo;t answer the phone on the sixth morning. Nothing is decided night to night &mdash; it all comes down on the last day, based on how she performed and what she uncovered along the way.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY ================= -->
+    <section class="gallery" id="gallery">
+      <div class="wrap">
+        <span class="eyebrow">First Look</span>
+        <h2>From the home desk</h2>
+        <div class="shot-grid">
+          <button class="shot" type="button" data-shot="0">
+            <span class="shot-caption">01 &mdash; the desk, night one</span>
+          </button>
+          <button class="shot" type="button" data-shot="1">
+            <span class="shot-caption">02 &mdash; study break, exam prep</span>
+          </button>
+          <button class="shot" type="button" data-shot="2">
+            <span class="shot-caption">03 &mdash; incoming call</span>
+          </button>
+          <button class="shot" type="button" data-shot="3">
+            <span class="shot-caption">04 &mdash; chair turned, ???</span>
+          </button>
+        </div>
+      </div>
+      <dialog class="lightbox" id="lightbox">
+        <button class="lightbox-close" type="button" autofocus aria-label="Close">&times;</button>
+        <div class="lightbox-body">
+          <span class="shot-caption" id="lightbox-caption"></span>
+        </div>
+      </dialog>
+    </section>
+
+    <!-- ================= FOLLOW ================= -->
+    <section class="follow" id="follow">
+      <div class="wrap">
+        <span class="eyebrow">Stay in the Loop</span>
+        <h2>The line reopens soon.</h2>
+        <p class="lede">Wishlist now, or leave your email &mdash; first word goes out before the overnight shift starts.</p>
+        <div class="follow-row">
+          <a class="pill" data-site="links.steam" href="#">Wishlist on Steam</a>
+          <a class="pill" data-site="links.itch" href="#">Follow on itch.io</a>
+          <a class="pill" data-site="links.discord" href="#">Discord</a>
+          <a class="pill" data-site="links.twitter" href="#">X / Twitter</a>
+          <a class="pill" data-site="links.youtube" href="#">YouTube</a>
+        </div>
+        <form class="signup" onsubmit="return false;">
+          <input type="email" placeholder="you@inbox.com" aria-label="Email address" required>
+          <button type="submit">Notify Me</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <span data-site="studio.name">[STUDIO NAME]</span>
+      <span>&middot; Virtual Assistant &copy; 2026 &middot;</span>
+      <a data-site="studio.email" href="mailto:">[contact@email]</a>
+      <span class="content-notice">Contains themes some players may find distressing.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/hydrate.js"></script>
+  <script src="js/lightbox.js" defer></script>
+</body>
+</html>
