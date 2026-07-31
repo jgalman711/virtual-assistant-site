@@ -1,330 +1,468 @@
+/* ============================================================================
+   The page is DataDesk. Layout follows the game's DataDeskHome: titlebar,
+   sidebar (brand / today / nav / user), main column (greeting, stat row,
+   hairline section headers, tile-left cards).
+
+   Hard rule, unchanged: no hex codes in this file. Every colour resolves
+   through a token in tokens.css, so re-skinning the whole app is one file.
+   ========================================================================= */
+
 *, *::before, *::after { box-sizing: border-box; }
 
 html { color-scheme: dark; }
 
 body {
   margin: 0;
-  background: var(--bg);
+  background: var(--dd-titlebar);
   color: var(--ink);
-  font-family: var(--font-body);
-  font-size: var(--step-base);
-  line-height: 1.6;
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0 0 var(--space-2); }
-p { margin: 0 0 var(--space-2); }
-
-a { color: var(--accent); }
-a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
+h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.2; }
+p { margin: 0; }
 
 .skip-link {
   position: absolute;
   left: -9999px;
   top: 0;
-  background: var(--surface);
-  color: var(--ink);
-  padding: var(--space-1) var(--space-2);
-  z-index: 100;
-}
-.skip-link:focus { left: var(--space-2); top: var(--space-2); }
-
-.wrap {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: 0 var(--space-3);
-}
-
-.eyebrow {
-  display: inline-block;
+  z-index: 200;
+  background: var(--dd-cta-bg);
+  color: var(--dd-cta-fg);
+  padding: var(--sp-1) var(--sp-2);
   font-family: var(--font-mono);
-  font-size: var(--step-small);
-  letter-spacing: 0.06em;
+  font-size: var(--fs-sm);
+}
+.skip-link:focus { left: var(--sp-2); top: var(--sp-2); }
+
+:focus-visible {
+  outline: 2px solid var(--dd-accent);
+  outline-offset: 2px;
+}
+
+/* Shared label: the uppercase mono caption over every stat and field. */
+.dd-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-soft);
-  margin-bottom: var(--space-2);
+  color: var(--ink-dim);
 }
 
-/* ===== Buttons & pills ===== */
+/* ===== shell ===== */
 
-.btn {
-  display: inline-block;
-  padding: 0.75em 1.4em;
-  border-radius: var(--radius);
-  text-decoration: none;
-  font-family: var(--font-display);
-  font-weight: 600;
-  border: 1px solid var(--line);
+.dd {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
 }
-.btn-primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-.btn-ghost { background: transparent; color: var(--ink); }
 
-.pill {
-  display: inline-block;
-  padding: 0.5em 1em;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  text-decoration: none;
-  color: var(--ink);
+/* ===== titlebar ===== */
+
+.dd-titlebar {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-1) var(--sp-2);
+  background: var(--dd-titlebar);
+  border-bottom: 1px solid var(--dd-row-hover);
   font-family: var(--font-mono);
-  font-size: var(--step-small);
+  font-size: var(--fs-xs);
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+.dd-app-name { color: var(--ink); letter-spacing: 0.04em; }
+.dd-titlebar-sep { opacity: 0.5; }
+.dd-titlebar-ctx { overflow: hidden; text-overflow: ellipsis; }
+.dd-titlebar-spacer { flex: 1; }
+.dd-status { display: flex; align-items: center; gap: var(--sp-1); letter-spacing: 0.12em; }
+.dd-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--dd-ok);
+}
+.dd-winbtns { letter-spacing: 0.3em; opacity: 0.55; }
+
+/* ===== body split ===== */
+
+.dd-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  min-height: 0;
 }
 
-.is-pending {
-  opacity: 0.5;
+/* ===== sidebar ===== */
+
+.dd-sidebar {
+  background: var(--dd-sidebar);
+  border-right: 1px solid var(--dd-row-hover);
+  padding: var(--sp-3) var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.dd-brand { display: flex; align-items: center; gap: var(--sp-2); }
+.dd-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 26px; height: 26px;
+  border-radius: var(--radius);
+  background: var(--dd-tile);
+  color: var(--dd-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+}
+.dd-brand-text {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  line-height: 1.25;
+  color: var(--ink);
+}
+.dd-brand-text em {
+  font-style: normal;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.dd-weekday {
+  font-family: var(--font-mono);
+  font-size: var(--fs-lg);
+  letter-spacing: 0.08em;
+  color: var(--ink);
+}
+
+.dd-nav { display: flex; flex-direction: column; gap: 1px; }
+.dd-nav-item {
+  padding: var(--sp-1) var(--sp-2);
+  border-radius: var(--radius);
+  border-left: 2px solid transparent;
+  font-size: var(--fs-md);
+  color: var(--ink-dim);
+}
+.dd-nav-item.is-current {
+  background: var(--dd-row-hover);
+  border-left-color: var(--dd-primary);
+  color: var(--ink);
+}
+.dd-nav-item.is-locked { color: var(--dd-lock-fg); }
+
+.dd-user {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--dd-row-hover);
+}
+.dd-avatar {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: var(--dd-tile);
+  color: var(--dd-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+.dd-user-text { display: flex; flex-direction: column; min-width: 0; }
+.dd-user-text strong {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dd-user-text em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-dim);
+}
+
+/* ===== main ===== */
+
+.dd-main {
+  padding: var(--sp-5) var(--sp-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+  max-width: 940px;
+  width: 100%;
+  overflow-x: hidden;
+}
+
+.dd-eyebrow {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dd-accent);
+  margin-bottom: var(--sp-2);
+}
+.dd-greeting h1 {
+  font-size: var(--fs-xl);
+  letter-spacing: 0.01em;
+  margin-bottom: var(--sp-2);
+}
+.dd-greeting p { color: var(--ink); }
+.dd-quiet { color: var(--ink-dim); font-size: var(--fs-sm); margin-top: var(--sp-1) !important; }
+
+/* stat row — label over a big mono number, per DataDeskHome's own layout */
+.dd-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--dd-row-hover);
+  border: 1px solid var(--dd-row-hover);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+@media (min-width: 720px) {
+  .dd-stats { grid-template-columns: repeat(4, 1fr); }
+}
+.dd-stat {
+  background: var(--dd-card);
+  padding: var(--sp-2) var(--sp-3);
+}
+.dd-stat-num {
+  display: block;
+  margin-top: var(--sp-1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-stat);
+  line-height: 1;
+  color: var(--ink);
+}
+
+/* section header + hairline rule */
+.dd-section {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  margin-bottom: calc(var(--sp-3) * -1 + var(--sp-1));
+}
+.dd-section::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--dd-row-hover);
+}
+
+/* work-order card: tile left, body, action right */
+.dd-card {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  background: var(--dd-card);
+  border: 1px solid var(--dd-row-hover);
+  border-radius: var(--radius);
+  flex-wrap: wrap;
+}
+.dd-tile {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px; height: 42px;
+  border-radius: var(--radius);
+  background: var(--dd-tile);
+  color: var(--dd-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-md);
+}
+.dd-card-body { flex: 1 1 14rem; min-width: 0; }
+.dd-card-body h3 { font-size: var(--fs-lg); margin-bottom: 2px; }
+.dd-card-body p { color: var(--ink-dim); font-size: var(--fs-sm); }
+
+/* The single bright element in the app — DataDesk's resume CTA colour. */
+.dd-action {
+  flex: none;
+  padding: 0.6em 1.2em;
+  border: 1px solid var(--dd-cta-bg);
+  border-radius: var(--radius);
+  background: var(--dd-cta-bg);
+  color: var(--dd-cta-fg);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.04em;
+}
+.dd-action::after { content: ' \2192'; }
+
+/* No URL yet -> a locked work order, which is what DataDesk would show. */
+.dd-action.is-pending {
+  background: var(--dd-lock-bg);
+  border-color: var(--dd-lock-bg);
+  color: var(--dd-lock-fg);
   pointer-events: none;
   cursor: default;
 }
-.is-pending::after { content: ' — coming soon'; }
+.dd-action.is-pending::after { content: ' · LOCKED'; }
 
-/* ===== Nav ===== */
-
-.site-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--bg);
-  border-bottom: 1px solid var(--line);
-}
-.nav-inner {
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: var(--space-2) var(--space-3);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-}
-.wordmark {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  color: var(--ink);
-}
-.nav-toggle summary {
+/* notices */
+.dd-log {
   list-style: none;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: var(--step-small);
-  color: var(--ink-soft);
-}
-.nav-toggle summary::-webkit-details-marker { display: none; }
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-.nav-links a { color: var(--ink-soft); text-decoration: none; }
-.nav-links a:hover { color: var(--ink); }
-.nav-cta.btn { padding: 0.5em 1.1em; }
-
-@media (max-width: 767px) {
-  .nav-toggle summary { padding: var(--space-1); }
-  .nav-links {
-    position: absolute;
-    right: var(--space-3);
-    top: 100%;
-    flex-direction: column;
-    align-items: flex-start;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: var(--space-2);
-    gap: var(--space-2);
-  }
-}
-@media (min-width: 768px) {
-  .nav-toggle summary { display: none; }
-  .nav-links { position: static; background: none; border: 0; padding: 0; }
-}
-
-/* ===== Sections ===== */
-
-section { padding: var(--space-5) 0; border-bottom: 1px solid var(--line); }
-.premise, .gallery { background: var(--surface); }
-
-/* Reveal-on-scroll is opt-in via a class JS adds at load — without JS,
-   sections are plain visible content, never gated on a script running. */
-.js-reveal main > section {
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.js-reveal main > section.is-visible { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .js-reveal main > section { opacity: 1; transform: none; transition: none; }
-}
-
-/* ===== Hero ===== */
-
-.hero { padding-top: var(--space-4); }
-.hero-title {
-  font-size: var(--step-h1);
-  letter-spacing: 0.01em;
-  margin: 0 0 var(--space-2);
-}
-.hero-sub { font-size: var(--step-lg); color: var(--ink-soft); }
-.release-window:empty { display: none; }
-.cta-row { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: var(--space-3) 0; }
-
-.video-block { margin-top: var(--space-4); }
-.video-block video {
-  width: 100%;
-  max-width: 100%;
-  aspect-ratio: 16 / 9;
-  background: var(--surface-2);
-  border-radius: var(--radius);
-}
-.video-fallback {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: var(--step-small);
-}
-
-/* ===== Premise ===== */
-
-.lede { font-size: var(--step-lg); max-width: 68ch; }
-.lede-note { font-family: var(--font-mono); font-size: var(--step-small); color: var(--ink-soft); }
-
-/* ===== Demo ===== */
-
-.demo-list {
-  list-style: none;
-  margin: var(--space-3) 0;
+  margin: 0;
   padding: 0;
-  display: grid;
-  gap: var(--space-2);
-  max-width: 68ch;
-}
-.demo-list li {
-  border-left: 2px solid var(--accent);
-  padding-left: var(--space-2);
-  color: var(--ink-soft);
-}
-.demo-list strong { color: var(--ink); font-family: var(--font-display); }
-
-/* ===== Gameplay ===== */
-
-.card-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-3);
-  margin-top: var(--space-3);
-}
-@media (min-width: 768px) {
-  .card-grid { grid-template-columns: 1fr 1fr; }
-}
-.card {
-  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--dd-row-hover);
   border-radius: var(--radius);
-  padding: var(--space-3);
+  overflow: hidden;
 }
-.card-tag {
+.dd-log li {
+  padding: var(--sp-2) var(--sp-3);
+  background: var(--dd-row);
+  border-bottom: 1px solid var(--dd-row-hover);
+  font-size: var(--fs-sm);
+  color: var(--ink-dim);
+}
+.dd-log li:last-child { border-bottom: 0; }
+.dd-log li:nth-child(even) { background: var(--dd-card); }
+.dd-log-t {
   display: inline-block;
+  min-width: 4.5em;
   font-family: var(--font-mono);
-  font-size: var(--step-small);
-  color: var(--accent);
-  margin-bottom: var(--space-1);
-}
-.card h3 { margin-top: 0; }
-.card p { margin-bottom: 0; color: var(--ink-soft); }
-
-/* ===== Gallery ===== */
-
-.shot-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-}
-@media (min-width: 768px) {
-  .shot-grid { grid-template-columns: repeat(4, 1fr); }
-}
-.shot {
-  aspect-ratio: 16 / 9;
-  background: var(--surface-2);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  color: var(--ink-soft);
-  font-family: var(--font-mono);
-  font-size: var(--step-small);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-2);
-  text-align: center;
-  cursor: pointer;
-}
-.shot:hover { border-color: var(--accent); color: var(--ink); }
-
-.lightbox {
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
-  padding: var(--space-3);
-  max-width: min(90vw, 900px);
-}
-.lightbox::backdrop { background: rgba(0, 0, 0, 0.7); }
-.lightbox-close {
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-  background: transparent;
-  border: 0;
-  color: var(--ink);
-  font-size: 1.5rem;
-  line-height: 1;
-  cursor: pointer;
-}
-.lightbox-body {
-  aspect-ratio: 16 / 9;
-  background: var(--surface-2);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono);
-  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+  color: var(--dd-lock-fg);
 }
 
-/* ===== Follow ===== */
+/* ===== status bar ===== */
 
-.follow-row {
+.dd-statusbar {
+  margin-top: auto;
+  padding-top: var(--sp-4);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-  margin: var(--space-3) 0;
-}
-
-/* ===== Footer ===== */
-
-.site-footer {
-  padding: var(--space-3) 0 var(--space-4);
+  align-items: flex-end;
+  gap: var(--sp-2);
   font-family: var(--font-mono);
-  font-size: var(--step-small);
-  color: var(--ink-soft);
+  font-size: var(--fs-xs);
+  color: var(--dd-lock-fg);
 }
-.site-footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); align-items: center; }
-.site-footer a { color: var(--ink-soft); }
+.dd-statusbar-spacer { flex: 1; }
+.dd-real {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  max-width: 34rem;
+  color: var(--ink-dim);
+  line-height: 1.5;
+}
+.dd-real em { font-style: italic; }
+.dd-logo { width: 108px; height: auto; opacity: 0.7; flex: none; }
 
-/* The mark is white-on-transparent, extracted from the studio's mockup render.
-   Held at 150px: the source is a blurred render, and above ~200px that softness
-   starts to show. width/height attributes on the <img> reserve the box. */
-.studio-logo {
-  width: 150px;
-  height: auto;
-  opacity: 0.8;
+/* ===== screen simulation =====
+   Three fixed, non-interactive layers over everything, mirroring the game's
+   monitor_panel shader. Amplitudes are deliberately low: this should read as
+   a screen, not as an effect. */
+
+.dd-scanlines, .dd-grain, .dd-vignette {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+}
+.dd-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 0.16) 0px,
+    rgb(0 0 0 / 0.16) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+.dd-grain {
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dd-vignette {
+  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.5) 100%);
 }
 
-.content-notice { width: 100%; margin-top: var(--space-1); }
+/* ===== glitch =====
+   Driven by js/glitch.js, which adds these classes for a few hundred ms at a
+   time. Everything here is small-amplitude and short: no full-screen flashing,
+   no high-frequency strobing. See the note at the top of glitch.js. */
+
+/* dd_jitter: the game's own tell — a brief decaying shake of the app surface. */
+.is-jitter { animation: dd-jitter 0.42s steps(2, end) 1; }
+@keyframes dd-jitter {
+  0%   { transform: translate3d(0, 0, 0); }
+  20%  { transform: translate3d(-2px, 1px, 0); }
+  40%  { transform: translate3d(2px, -1px, 0); }
+  60%  { transform: translate3d(-1px, 0, 0); }
+  80%  { transform: translate3d(1px, 1px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* RGB split + slice, on one element at a time. */
+.is-tear { position: relative; }
+.is-tear::before,
+.is-tear::after {
+  content: attr(data-glitch-copy);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.is-tear::before { color: var(--glitch); transform: translateX(-2px); clip-path: inset(0 0 58% 0); opacity: 0.55; }
+.is-tear::after  { color: var(--dd-warn-text); transform: translateX(2px); clip-path: inset(62% 0 0 0); opacity: 0.55; }
+
+/* A scrambled character mid-corruption. */
+.dd-scramble { color: var(--glitch); }
+
+/* Very occasional, very brief drop of the whole surface. */
+.is-dropout { animation: dd-dropout 0.2s steps(3, end) 1; }
+@keyframes dd-dropout {
+  0%, 100% { opacity: 1; filter: none; }
+  50%      { opacity: 0.82; filter: saturate(0.4); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-jitter, .is-dropout { animation: none; }
+  .is-tear::before, .is-tear::after { display: none; }
+}
+
+/* ===== narrow screens ===== */
+
+@media (max-width: 719px) {
+  .dd-body { grid-template-columns: 1fr; }
+  .dd-sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--dd-row-hover);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-3);
+  }
+  .dd-nav { display: none; }
+  .dd-user { margin-top: 0; padding-top: 0; border-top: 0; }
+  .dd-today { margin-left: auto; text-align: right; }
+  .dd-main { padding: var(--sp-4) var(--sp-3); gap: var(--sp-3); }
+  .dd-titlebar-ctx { display: none; }
+}

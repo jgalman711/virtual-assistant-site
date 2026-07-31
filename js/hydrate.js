@@ -4,6 +4,10 @@ function resolve(path) {
   return path.split('.').reduce((acc, key) => (acc == null ? acc : acc[key]), SITE);
 }
 
+// The HTML carries real, readable content on its own; this only fills in links.
+// With JS off or broken the page still says everything it says — the work order
+// just stays looking locked, which is exactly what it looks like when the URL
+// isn't set anyway.
 function hydrate() {
   document.querySelectorAll('[data-site]').forEach((el) => {
     const value = resolve(el.dataset.site);
@@ -21,18 +25,6 @@ function hydrate() {
       el.textContent = value;
     }
   });
-
-  // The markup ships showing the fallback; the video only replaces it once the
-  // browser confirms it can actually play something. Missing files, an
-  // unsupported codec and a blocked request all leave the placeholder up.
-  const video = document.getElementById('teaser');
-  const videoFallback = document.getElementById('video-fallback');
-  if (video && videoFallback) {
-    video.addEventListener('loadedmetadata', () => {
-      video.hidden = false;
-      videoFallback.hidden = true;
-    }, { once: true });
-  }
 }
 
 if (document.readyState === 'loading') {

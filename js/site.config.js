@@ -1,29 +1,15 @@
+// The page has exactly one swappable value now. Everything else that used to
+// live here (studio name, tagline, video paths) is either in the HTML itself or
+// gone with the sections that read it.
+//
+// null renders the work order as LOCKED, which is a coherent thing for DataDesk
+// to show — so the page is honest either way, and the only edit needed to make
+// the download live is the line below.
+//
+// To add another link: give an element data-site="links.<key>" and add the key.
+
 export const SITE = {
-  studio: {
-    name:  'JGalman Studio',
-    email: null,                   // set to a real address to show a contact line
-    url:   null,
-  },
-  game: {
-    title:         'Virtual Assistant',
-    tagline:       "The clinic closes at six. The calls don't.",
-    releaseWindow: null,           // e.g. "Q2 2027" — or null to hide the line
-  },
-  video: {
-    mp4:    'assets/video/teaser.mp4',
-    webm:   'assets/video/teaser.webm',
-    poster: 'assets/img/poster.webp',
-  },
-  // null  → renders a disabled "Coming soon" pill
-  // string → renders a live link
   links: {
-    // ▸ THE ONE LINE TO FILL. This is the demo's primary CTA — it appears
-    //   in the nav, the hero, the demo section, and the follow row.
-    //   Until it is a real URL, all four render disabled as "coming soon".
-    itch:    null,
-    steam:   null,
-    discord: null,
-    twitter: null,
-    youtube: null,
+    itch: null,
   },
 };

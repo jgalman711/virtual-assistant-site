@@ -1,29 +1,39 @@
 # Virtual Assistant — Website Build Plan
 
-One-page teaser site for the game **Virtual Assistant**.
+One-page **diegetic** site for the game **Virtual Assistant** — the page is a DataDesk terminal, and VERA is the one talking.
 
-- **Status:** 🔴 **NOT SERVING.** `jgalman711.github.io/virtual-assistant-site` returns Pages' "Site not found" because **the repo is private**, and Pages only serves private repos on a paid plan (§7). This was recorded as deployed and never was. Fix by making the repo public, or move to a host that serves private repos free (§7, Alternative). **Repositioned 2026-08-01 from a wishlist teaser to a demo landing page** — the game's three-night demo is complete (`virtual-assistant` branch `demo-v1`, `AppConfig.IS_DEMO = true`), so the primary CTA is now *Play the Demo*, not *Wishlist*. Two things block launch: the itch.io URL (§10.2) and real screenshots (§8, Phase 3).
-- **Wireframe:** [`docs/wireframe.html`](docs/wireframe.html) (open in a browser) · [hosted copy](https://claude.ai/code/artifact/bfa983bd-758a-42a9-b899-0bbb7553155f) — predates the demo repositioning; the Demo section (§5, 02a) is not in it.
+- **Status:** Pages is enabled and the URL serves (200). The live build is still the old marketing page — the redesign is committed locally and **deliberately unpushed** pending review. Blocking launch: the itch.io URL (§10.2).
+- **Wireframe:** [`docs/wireframe.html`](docs/wireframe.html) — **obsolete.** It describes the marketing page this replaced. Kept only as a record of that direction.
 - **Last updated:** 2026-08-01
 
 ---
 
 ## 1. What we're building
 
-A single static page that does three jobs, in order of priority:
+**The site is a piece of the fiction, not an advert for it.** It presents as OmniCorp's DataDesk — the employer software Maria works inside all week — with VERA, the clinic's AI assistant, addressing the visitor directly *as Maria*. It is short, drab, ambiguous and quietly wrong.
 
-1. Play the teaser trailer.
-2. Explain the premise in under 30 seconds of reading.
-3. Capture intent — wishlist click or email signup.
+Three rules, in priority order:
 
-Everything else is supporting material. If a section doesn't serve one of those three, it doesn't ship.
+1. **Stay in character.** VERA speaks; nothing else does. No marketing voice anywhere in the visible page.
+2. **Say less than feels comfortable.** Ambiguity is the product. If a line explains something, cut it.
+3. **Still be usable.** A visitor must be able to work out that this is a game and get to the demo. That job is carried by the work-order card and one plain line in the status bar — see the note below.
+
+### The one concession, and why it exists
+
+A fully in-character page has a real failure mode: a stranger who arrives from a link has no way to tell this is a game rather than a broken corporate login, and leaves. So exactly two things speak plainly:
+
+- **The status bar's last line** — *"Virtual Assistant — a horror game by JGalman Studio"* plus the content notice. Small, dim, mono, bottom of the page. It is the only non-diegetic sentence on screen.
+- **`<head>` metadata** — title, description, OG/Twitter cards. None of it renders on the page, and it is what search results and link previews show. Keeping it factual costs the fiction nothing.
+
+Everything else stays in character. If the fiction and findability ever conflict again, resolve it in metadata rather than by adding marketing copy to the page.
 
 ### Non-goals
 
 - No multi-page site, no blog, no CMS.
-- No cast/character section (cut deliberately — the reveal stays in the game).
-- No live camera-feed motif anywhere in the visuals. Maria works from home; there is no surveillance system in this story.
+- No cast/character section — the reveal stays in the game.
+- No live camera-feed motif. Maria works from home; there is no surveillance system in this story.
 - No framework, no bundler, no `node_modules` in the deploy output.
+- **No screenshots, no trailer, no gallery.** Cut with the redesign. A DataDesk terminal would not show you screenshots of itself, and the page is stronger for having nothing to look at but the work order.
 
 ---
 
@@ -31,13 +41,12 @@ Everything else is supporting material. If a section doesn't serve one of those 
 
 Plain HTML + CSS + JS. No build step.
 
-**Why:** the page is one document with a video and a form. A bundler would add a toolchain to maintain and buy us nothing — the deploy artifact is the source. Anyone can open `index.html` and see the site. Node is installed for tooling only (formatters, optional local server), never as a runtime dependency of the page.
+**Why:** the page is one document, one stylesheet and three small scripts. A bundler would add a toolchain to maintain and buy us nothing — the deploy artifact is the source. Anyone can open `index.html` and see the site. Node is installed for tooling only (formatters, optional local server), never as a runtime dependency of the page.
 
 | Concern | Tool |
 |---|---|
 | Editing / live reload | VS Code + Live Server extension (installed) |
 | Formatting | Prettier (installed) |
-| Video encoding | ffmpeg 7.0.2 (installed) |
 | Version control | git + `gh` CLI 2.96.0 (installed) |
 | Hosting | GitHub Pages (see §7) |
 
@@ -49,24 +58,23 @@ Plain HTML + CSS + JS. No build step.
 virtual-assistant-site/
 ├── index.html              # the entire page
 ├── css/
-│   ├── tokens.css          # ← ALL colors, type, spacing. Swap-in point for art direction.
-│   └── style.css           # layout + components. Consumes tokens, defines no raw colors.
+│   ├── tokens.css          # ← the DataDesk palette, lifted from UITheme.gd
+│   └── style.css           # layout. Consumes tokens, defines no raw colours.
 ├── js/
-│   ├── site.config.js      # ← ALL placeholder values. Swap-in point for real URLs/names.
-│   └── hydrate.js          # applies site.config.js to the DOM
+│   ├── site.config.js      # ← one value: the itch URL
+│   ├── hydrate.js          # applies it to the DOM
+│   └── glitch.js           # the corruption layer
 ├── assets/
-│   ├── video/              # teaser.mp4, teaser.webm, poster.webp
-│   ├── img/                # screenshots, og-image, favicon
-│   └── fonts/              # self-hosted woff2
-├── docs/
-│   └── wireframe.html      # approved wireframe, for reference
-├── .nojekyll               # tell GitHub Pages not to run Jekyll
+│   ├── fonts/              # Atkinson Hyperlegible (the game's own UI face) + JetBrains Mono
+│   └── img/                # favicons, og-image, studio logo
+├── docs/wireframe.html     # obsolete — the marketing page this replaced
+├── .nojekyll
 ├── .gitignore
-├── PLAN.md                 # this file
+├── PLAN.md
 └── README.md
 ```
 
-**Hard rule:** `style.css` must never contain a hex code. Every color resolves through a token. This is what makes §4 work.
+**Hard rule, still in force:** `style.css` must never contain a hex code. Every colour resolves through a token.
 
 ---
 
@@ -74,167 +82,63 @@ virtual-assistant-site/
 
 The whole point: when real values arrive, we edit **two files**, not twenty.
 
-### 4a. Colors and type → `css/tokens.css`
+### 4a. Colours and type → `css/tokens.css`
 
-Every visual value is a CSS custom property defined once, for both themes.
+**These are not design choices — they are copied from the game.** `tokens.css` mirrors `UITheme.gd`'s `COLOR_DD_*` block so the page and the in-game app are the same software:
 
-```css
-:root {
-  /* ---- Brand ---- */
-  --bg:            #0b0e13;
-  --surface:       #131820;
-  --ink:           #e9edf2;
-  --ink-soft:      #93a0b0;
-  --accent:        #c2452f;   /* single accent — the phone-line red */
-  --accent-ink:    #ffffff;
-  --line:          #24303d;
+| Token | Value | UITheme source |
+|---|---|---|
+| `--dd-titlebar` | `#0a0d14` | `COLOR_DD_TITLEBAR` |
+| `--dd-sidebar` | `#0c1220` | `COLOR_DD_SIDEBAR` |
+| `--dd-card` | `#111828` | `COLOR_DD_CARD` |
+| `--dd-row` / `--dd-row-hover` | `#0f1826` / `#16213a` | `COLOR_DD_ROW*` |
+| `--dd-primary` | `#4e7c97` | `COLOR_DD_PRIMARY` — the one brand hue |
+| `--dd-accent` | `#a1c5db` | `dd_accent(1.0)`, computed |
+| `--dd-tile` | `#354f5e` | `dd_tile(0.0)`, computed |
+| `--dd-lock-bg` / `--dd-lock-fg` | `#191e2d` / `#3d4a5c` | `COLOR_DD_LOCK_*` |
+| `--dd-cta-bg` | `#f1f5f9` | `COLOR_DD_RESUME_BG` — the one bright element in the whole app |
+| `--glitch` / `--horror` | `#39ff14` / `#6b0000` | intrusions only |
 
-  /* ---- Type ---- */
-  --font-display:  'TBD', system-ui, sans-serif;
-  --font-body:     'TBD', Georgia, serif;
-  --font-mono:     'TBD', ui-monospace, monospace;
+`dd_accent` and `dd_tile` are GDScript functions; their outputs were computed once and inlined. **If `COLOR_DD_PRIMARY` ever changes in the game, all three derived values here need recomputing together.**
 
-  /* ---- Scale ---- */
-  --step-base:     1rem;
-  --step-h1:       clamp(2.6rem, 8vw, 4.6rem);
-  --maxw:          1100px;
-  --radius:        2px;
-}
+UITheme's own instruction applies to this page too: *keep it drab* — the glitch green and the crimson only land as intrusions if everything around them is boring.
 
-@media (prefers-color-scheme: light) { :root { /* light overrides */ } }
-:root[data-theme="light"] { /* must win over the media query */ }
-:root[data-theme="dark"]  { /* must win over the media query */ }
-```
+**Type:** Atkinson Hyperlegible (`FONT_UI`) is copied from `virtual-assistant/fonts/` — the actual face DataDesk renders in, self-hosted as TTF since there is no woff2 conversion tooling in the dev environment. JetBrains Mono stands in for the game's DejaVu Sans Mono (343 KB, too heavy for web; JetBrains was already in the repo as a 31 KB woff2 and reads close enough).
 
-> ⚠️ **The wireframe palette is not the site palette.** The teal/red in `docs/wireframe.html` is *document styling* for a blueprint — it deliberately reads as a spec sheet, not as the game. The values above are a provisional starting direction (night, desk lamp, a single alarm-red). Real art direction replaces them by editing this file only.
 
-**Decide before writing `style.css`:**
-- [ ] Final palette — dark-first is assumed; confirm.
-- [ ] Whether the site ships **dark-only** (a deliberate single-world commitment, valid for horror) or supports both themes. Dark-only is cheaper and probably stronger here. **Recommendation: dark-only**, and if so, delete the light-theme blocks rather than leaving them half-tuned.
-- [ ] Typefaces (see §8).
+### 4b. The one live value → `js/site.config.js`
 
-### 4b. Copy placeholders and links → `js/site.config.js`
-
-One object holds every value that is currently a `[BRACKETED PLACEHOLDER]`.
+The config used to hold studio name, tagline, video paths and five store links. The redesign deleted every section that read them. What remains:
 
 ```js
-export const SITE = {
-  studio: {
-    name:  "[STUDIO NAME]",
-    email: "[contact@email]",
-    url:   null,
-  },
-  game: {
-    title:         "Virtual Assistant",
-    tagline:       "The clinic closes at six. The calls don't.",
-    releaseWindow: "[TBD]",          // e.g. "Q2 2027" — or null to hide the line
-  },
-  video: {
-    mp4:        "assets/video/teaser.mp4",
-    webm:       "assets/video/teaser.webm",
-    poster:     "assets/img/poster.webp",
-    youtubeUrl: null,                 // if set, the CTA opens YouTube instead of inline
-  },
-  // null  → renders a disabled "Coming soon" pill
-  // string → renders a live link
-  links: {
-    steam:   null,
-    itch:    null,
-    discord: null,
-    twitter: null,
-    youtube: null,
-  },
-  newsletter: {
-    endpoint: null,                   // form POST URL; null → form is hidden entirely
-  },
-};
+export const SITE = { links: { itch: null } };
 ```
 
-**How it reaches the page.** HTML carries the real draft copy as its own fallback; `hydrate.js` overwrites it at load:
-
-```html
-<a data-site="links.steam" href="#">Wishlist on Steam</a>
-<span data-site="studio.name">[STUDIO NAME]</span>
-```
-
-`hydrate.js` walks `[data-site]`, resolves the dotted key, and sets `href` on anchors or `textContent` on everything else. A `null` value adds a `.is-pending` class and swaps the label to "Coming soon".
-
-**Why this shape:**
-- The page still renders fully readable with JS disabled or broken — the fallback copy *is* in the HTML, so search engines and no-JS visitors get real content. This is progressive enhancement, not client-side rendering.
-- `null` is meaningful. We can ship the page today with every store link unannounced, then flip them on one at a time by editing one line.
-
-**Hard rule:** no URL, studio name, or email is ever typed directly into `index.html` except as the fallback next to its `data-site` attribute.
+`null` renders the work order as **LOCKED** — which is a coherent thing for DataDesk to show, so the page is honest with or without the URL. The card ships with `is-pending` in the HTML and `hydrate.js` *removes* it once a URL exists, so the no-JS state is the locked one rather than a bright button that goes nowhere.
 
 ---
 
 ## 5. Page structure
 
-Matches the approved wireframe. Section numbering is the wireframe's.
+One screen. No scrolling on a desktop viewport, no anchors, no nav.
 
-| # | Section | Content | Notes |
-|---|---|---|---|
-| 00 | Nav | Wordmark, 5 anchors, demo CTA | Sticky; collapses to menu button < 768px |
-| 01 | Hero | Title, tagline, teaser video, 2 CTAs | Primary CTA is **Play the Demo**; secondary jumps to §02a |
-| 02 | Premise | The job, the setup, the hook line | Backstory stays off the page (see §9) |
-| 02a | **Demo** | What the three nights contain, download CTA | **Added 2026-08-01.** The conversion section — a playable build outranks a mailing list |
-| 03 | Gameplay | 4 cards: chair, calls, exam, endings | Endings card carries the three-outcome framing; closes on a line marking the demo as a slice of five nights |
-| 04 | Gallery | 4 screenshots, lightbox on click | Ship with 4; more is padding |
-| 05 | Follow | Store + social pills | Email capture cut — see §10.5 |
-| 06 | Footer | Studio, copyright, content notice | |
+| Region | Content | Notes |
+|---|---|---|
+| Titlebar | `DataDesk · BrightPaw Veterinary — Overnight Line`, ONLINE dot, window buttons | Chrome. Sells the frame in the first half-second |
+| Sidebar | OmniCorp mark · TODAY/weekday · nav (Home current, Personal locked) · user block | Nav items are `<span>`, not links — they go nowhere and must not pretend to |
+| Greeting | VERA's eyebrow, *"Good evening, Maria."*, two lines | Addressing the **visitor** as Maria is the move — it puts them in her chair |
+| Stat row | Nights scheduled 5 · Nights released 3 · Operators online 1 · Prior operators 0 | "Released" is the demo, stated in-fiction. "Prior operators" is the one that glitches |
+| Assigned to you | One work-order card = the download | The entire CTA. Locked while `links.itch` is null |
+| Notices | Four timestamped VERA lines | Two are verbatim from the game's own script |
+| Status bar | Build string · studio logo · the one plain sentence (§1) | |
+
+**Layout is lifted from the game's `DataDeskHome`**, not invented: sidebar + main column, uppercase mono labels over big mono numbers, hairline section headers, tile-left/body/action-right cards. Colours come from `UITheme.gd`'s `COLOR_DD_*` values directly (§4a).
 
 ---
 
-## 6. Video pipeline
+## 6. Video pipeline — retired
 
-The teaser is the most important asset on the page and the easiest one to get wrong.
-
-### Encode
-
-Master file in, two web-ready outputs out. Run from `assets/video/`:
-
-```bash
-# H.264 MP4 — universal fallback, plays everywhere
-ffmpeg -i master.mov -vf "scale=1920:-2" \
-  -c:v libx264 -profile:v high -crf 23 -preset slow -pix_fmt yuv420p \
-  -movflags +faststart -c:a aac -b:a 128k teaser.mp4
-
-# VP9 WebM — ~30% smaller where supported
-ffmpeg -i master.mov -vf "scale=1920:-2" \
-  -c:v libvpx-vp9 -crf 33 -b:v 0 -row-mt 1 \
-  -c:a libopus -b:a 96k teaser.webm
-
-# Poster frame (pick a timestamp with a strong composition)
-ffmpeg -i teaser.mp4 -ss 00:00:03 -frames:v 1 -q:v 2 ../img/poster.jpg
-ffmpeg -i ../img/poster.jpg -c:v libwebp -quality 82 ../img/poster.webp
-```
-
-`-movflags +faststart` is not optional — without it the browser must download the whole file before the first frame.
-
-### The autoplay loop
-
-The hero uses a **short, silent** loop, not the full trailer. Browsers only autoplay muted video.
-
-```bash
-# ~20s silent loop for the hero, audio stripped
-ffmpeg -i master.mov -t 20 -an -vf "scale=1280:-2" \
-  -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart loop.mp4
-```
-
-Click/tap on the loop → opens the full trailer with sound (inline `<video controls>` or YouTube per `SITE.video.youtubeUrl`).
-
-- [ ] Honor `prefers-reduced-motion`: serve the poster image, not the loop.
-- [ ] Serve the poster only on mobile data-saver / small screens.
-
-### Where the video lives
-
-⚠️ **Decide before the first video commit.** Binary video in git history is permanent and bloats every clone.
-
-| Option | Verdict |
-|---|---|
-| Commit directly to repo | Fine **only** if final files stay under ~20 MB total. GitHub hard-limits single files at 100 MB and Pages sites at ~1 GB. Every re-encode adds a new copy to history forever. |
-| Git LFS | Adds a bandwidth quota to manage. Reasonable if we expect many re-encodes. |
-| YouTube embed | Zero hosting cost, free CDN, but a third-party player frame and a privacy/consent consideration. |
-| **Recommended** | Self-host the small silent loop in-repo (a few MB); put the **full trailer on YouTube** and link out. Best of both. |
+There is no video on the site. The hero, the teaser and the whole encode pipeline went with the redesign (§1, Non-goals). The ffmpeg recipes are in this file's git history if a trailer is ever wanted for a store page.
 
 ---
 
@@ -319,8 +223,40 @@ If we later want deploy previews on pull requests or a serverless endpoint for t
 - [x] Fix the exam to match the game (open decision #9)
 - [x] Cut the email form (open decision #5) — markup, config key and CSS all removed, not just hidden
 - [ ] **Set `links.itch`** — the only thing standing between this page and a working download button
-- [ ] Capture demo screenshots and drop them into the gallery
-- [ ] Reset the demo build's debug flags before export — see the note below
+- [x] ~~Capture demo screenshots~~ — moot, the gallery is gone (Phase 7)
+- [ ] Reset the demo build's debug flags before export — see §11
+
+### Phase 7 — Diegetic rebuild (2026-08-01)
+
+The marketing page was replaced outright: the site is now DataDesk, spoken by VERA. See §1.
+
+- [x] Rebuild `tokens.css` on the game's real `COLOR_DD_*` palette (§4a)
+- [x] Rebuild the page as one DataDesk screen — titlebar, sidebar, greeting, stat row, work order, notices, status bar (§5)
+- [x] Rewrite all visible copy in VERA's voice; two notices are verbatim from the game's script
+- [x] Add the corruption layer (§8a) — scramble, value flip, RGB tear, jitter, dropout
+- [x] Add the screen simulation — scanlines, grain, vignette, mirroring `monitor_panel.gdshader`
+- [x] Delete what the redesign made dead: hero video, premise, gameplay cards, gallery + lightbox, follow pills, scroll-reveal, and every config key nothing read
+- [x] Ship the work order **locked by default** so the no-JS state is honest (§4b)
+- [ ] **Unreviewed in a real browser.** No browser exists in the dev environment that built this — the layout, the fonts and every glitch effect are unverified against an actual render
+
+### 8a. The corruption layer — constraints, not decoration
+
+`js/glitch.js` is paced like the game's `AmbientDirector`: every effect runs on its own randomised clock, several seconds apart, so a visitor can never learn a rhythm. Nothing is on a fixed interval.
+
+It works inside two hard constraints, and **both must survive any future edit**:
+
+1. **No strobing.** Every effect is small-amplitude and lasts a few hundred milliseconds; nothing flashes the full viewport. Rapidly flashing pages are a real seizure risk. The page is meant to unsettle people, not hurt them.
+2. **`prefers-reduced-motion` disables the whole layer.** The script returns before doing anything, and the CSS neutralises every glitch class. The page must still say everything it says with zero motion.
+
+It also idles while the tab is hidden — a page glitching to itself in a background tab is wasted battery and nothing else.
+
+| Effect | What it does | Gap |
+|---|---|---|
+| Scramble | Corrupts a minority of characters in a line, then settles back. The word stays readable underneath, which is worse than replacing it | 5–13 s |
+| Value flip | A stat shows a different number, then corrects itself. Only "Prior operators" is wired to it | 7–17 s |
+| RGB tear | Green/red split on one line | 9–21 s |
+| Jitter | The game's own `dd_jitter` tell — a brief decaying shake of the whole surface | 14–34 s |
+| Dropout | Very brief desaturation dip | 26–62 s |
 
 ---
 
@@ -344,16 +280,18 @@ Blocking items are marked. Everything else can ship as a placeholder.
 |---|---|---|
 | 1 | Studio / developer name | ✅ **JGalman Studio** — in `site.config.js` + `og:site_name` |
 | 2 | Release platform(s) | ✅ **itch.io**, free, Windows. 🔴 **The URL itself is still unset** — `links.itch` is `null`, so all four CTAs render disabled as "coming soon". One line to fill |
-| 3 | Release window | ✅ Not stated. The demo is the offer; `game.releaseWindow` stays `null` and the line hides itself |
-| 4 | Which socials actually exist | ⬜ All `null` → "coming soon" pills. Flip on individually as they appear |
-| 5 | Email capture provider | ✅ **Cut for v1.** The form, its config key and its CSS are deleted — a playable demo's own store page follows people better than a mailing list nobody has a reason to join yet |
-| 6 | Contact email | ⬜ None given; the footer's contact anchor was removed rather than left as a placeholder. Set `studio.email` to bring it back |
+| 3 | Release window | ✅ Not stated. VERA says *"Five nights are scheduled. Three have been released for evaluation."* and nothing more |
+| 4 | Which socials actually exist | ✅ **Moot.** The follow row is gone; the page has one link |
+| 5 | Email capture provider | ✅ **Cut.** Form, config key and CSS all deleted |
+| 6 | Contact email | ✅ **Moot.** No footer to put it in. A contact address belongs on the itch page |
 | 7 | Dark-only, or both themes? | ✅ **Dark-only** — `tokens.css` has no light block and `html { color-scheme: dark }` declares it. A horror game committing to one world |
-| 8 | Typeface pair | ✅ Space Grotesk / Source Serif 4 / JetBrains Mono, self-hosted woff2 |
+| 8 | Typeface pair | ✅ **Changed by Phase 7** to Atkinson Hyperlegible + JetBrains Mono — the game's own faces (§4a). Space Grotesk and Source Serif 4 are deleted |
 | 9 | What exam is she studying for? | ✅ **A college scholarship exam**, sat the Saturday after the week. Not a decision after all — the game already answered it (`StudyManager`), and the site said "entrance exam" for weeks while the game said otherwise. Fixed 2026-08-01 |
 | 10 | Custom domain, or `github.io` subpath? | ⬜ Subpath for now. Every path in the repo is relative, so the move stays free |
 
-**The live blocker is item 2's URL.** Everything else on this page either has an answer or degrades honestly without one.
+**The live blocker is item 2's URL.** Everything else either has an answer or degrades honestly without one.
+
+**New open question from Phase 7:** `assets/img/og-image.png` is the old marketing card and no longer matches the site it previews. A link to this page currently unfurls in the wrong visual language. Replacing it with something in DataDesk's palette — or with a frame of the terminal itself — is worth doing before the page is shared anywhere.
 
 ---
 

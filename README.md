@@ -1,54 +1,48 @@
-# Virtual Assistant — Demo Site
+# Virtual Assistant — site
 
-One-page static site for the game **Virtual Assistant**, by JGalman Studio.
+One-page **diegetic** site for the horror game **Virtual Assistant**, by JGalman Studio.
 
-Maria works the graveyard shift from home outside Manila, taking calls for a US
-veterinary clinic while studying for a college scholarship exam. Five days. One
-chair. The demo is the first three nights.
+The page is not an advert for the game. It presents as **DataDesk** — the employer
+software Maria works inside all week — with **VERA**, the clinic's AI assistant,
+addressing the visitor directly as Maria. Short, drab, ambiguous, and quietly
+wrong.
 
 ## Status
 
-**Not serving yet.** `jgalman711.github.io/virtual-assistant-site` returns
-"Site not found": this repo is private, and GitHub Pages only serves private
-repos on a paid plan. Make the repo public, or deploy to Cloudflare Pages /
-Netlify, which serve private repos on their free tiers. See
-[PLAN.md §7](PLAN.md).
+**Not live yet, on purpose.** GitHub Pages is enabled and the URL serves, but
+what's deployed is the old marketing page. The rebuild is committed locally and
+held back for review.
 
-Built and repositioned around the demo. **The other thing blocking launch:** `links.itch`
-in [`js/site.config.js`](js/site.config.js) is still `null`, so every download
-button renders disabled as "coming soon". Set it to the itch.io URL and the page
-is done.
+Blocking launch: `links.itch` in [`js/site.config.js`](js/site.config.js) is
+`null`, so the work order renders **LOCKED**. That's a coherent thing for
+DataDesk to show, so the page is honest either way — but there's no download
+until it's set.
 
-Also outstanding: real screenshots (the gallery ships with placeholder tiles) and
-a teaser trailer (the hero shows a placeholder until video files exist).
+**Unverified in a browser.** Nothing in the dev environment that built this can
+render a page, so the layout, the fonts and every glitch effect are untested
+against a real browser.
 
-See **[PLAN.md](PLAN.md)** for the full build plan, the launch checklist
-(§8, Phase 6) and the demo build's own pre-export notes (§11).
+See **[PLAN.md](PLAN.md)** — §1 for what the site is trying to be, §5 for the
+page's regions, §8a for the glitch layer's constraints, §11 for the demo build's
+pre-export notes.
 
 ## Stack
 
-Plain HTML, CSS, and JS. No build step, no bundler. The repo is the deploy artifact.
-
-## Running locally
+Plain HTML, CSS and JS. No build step, no bundler. The repo is the deploy artifact.
 
 ```bash
 python3 -m http.server 8000   # → http://localhost:8000
 ```
 
-Or use the Live Server extension in VS Code.
-
 > Serve over HTTP, not `file://` — ES module imports are blocked under that protocol.
 
-## Where things get configured
+## Two rules worth not breaking
 
-Two files, by design:
+**`css/style.css` contains no hex codes.** Every colour resolves through a token
+in `css/tokens.css`, which mirrors the game's own `UITheme.gd` `COLOR_DD_*`
+palette. The page and the in-game app are meant to be the same software.
 
-| File | Holds |
-|---|---|
-| `css/tokens.css` | every color, typeface, and size |
-| `js/site.config.js` | every URL, name, and placeholder value |
-
-A `null` link is meaningful: it renders a disabled "coming soon" pill rather than
-a dead link, so store and social links can be switched on one at a time.
-
-See [PLAN.md §4](PLAN.md) for details.
+**The glitch layer must stay safe.** `js/glitch.js` never strobes, never flashes
+the full viewport, and disables itself entirely under
+`prefers-reduced-motion`. The page should unsettle people, not hurt them. See
+PLAN.md §8a.

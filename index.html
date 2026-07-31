@@ -4,9 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Virtual Assistant — a graveyard-shift horror game</title>
-  <meta name="description" content="Maria works the overnight line for a US veterinary clinic from home outside Manila, studying for a scholarship exam between calls. Five days. One chair. Play the three-night demo.">
+  <!-- Meta stays plain and factual: it is what search results, link previews and
+       screen-reader page titles show, and none of it renders on the page. The
+       fiction owns what is visible; it should not own what is findable. -->
+  <meta name="description" content="A horror game. Maria works the overnight line for a US veterinary clinic from home outside Manila. Five nights. One chair. Three nights playable now.">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0e13'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c2452f'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%234e7c97'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 
@@ -26,184 +29,131 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#assignment">Skip to the download</a>
 
-  <!-- ================= NAV ================= -->
-  <header class="site-nav">
-    <div class="nav-inner">
-      <a class="wordmark" href="#top">VIRTUAL ASSISTANT</a>
-      <details class="nav-toggle">
-        <summary aria-label="Open menu">Menu</summary>
-        <nav class="nav-links" aria-label="Section index">
-          <a href="#premise">Premise</a>
-          <a href="#demo">Demo</a>
-          <a href="#gameplay">Gameplay</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#follow">Follow</a>
-          <a class="btn btn-primary nav-cta" data-site="links.itch" href="#demo">Play the Demo</a>
-        </nav>
-      </details>
+  <div class="dd" id="app">
+
+    <!-- ===== titlebar ===== -->
+    <div class="dd-titlebar">
+      <span class="dd-app-name">DataDesk</span>
+      <span class="dd-titlebar-sep">·</span>
+      <span class="dd-titlebar-ctx">BrightPaw Veterinary — Overnight Line</span>
+      <span class="dd-titlebar-spacer"></span>
+      <span class="dd-status"><i class="dd-dot"></i>ONLINE</span>
+      <span class="dd-winbtns" aria-hidden="true">&minus; &square; &times;</span>
     </div>
-  </header>
 
-  <main id="main">
+    <div class="dd-body">
 
-    <!-- ================= HERO ================= -->
-    <section class="hero" id="top">
-      <div class="wrap">
-        <span class="eyebrow">BrightPaw Veterinary Clinic &middot; Overnight Line</span>
-        <h1 class="hero-title">VIRTUAL<br>ASSISTANT</h1>
-        <p class="hero-sub" data-site="game.tagline">The clinic closes at six. The calls don&rsquo;t.</p>
-        <p class="release-window" data-site="game.releaseWindow" data-site-optional></p>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" data-site="links.itch" href="#demo">Play the Demo</a>
-          <a class="btn btn-ghost" href="#demo">What&rsquo;s in the demo</a>
+      <!-- ===== sidebar ===== -->
+      <aside class="dd-sidebar">
+        <div class="dd-brand">
+          <span class="dd-brand-mark">OC</span>
+          <span class="dd-brand-text">OmniCorp<em>DataDesk</em></span>
         </div>
 
-        <div class="video-block">
-          <!-- The fallback is what ships until real footage exists. hydrate.js
-               swaps the video in only once it reports playable metadata, so
-               dropping the encoded files into assets/video/ is the whole change. -->
-          <video
-            id="teaser"
-            poster="assets/img/poster.webp"
-            controls
-            muted
-            loop
-            playsinline
-            preload="metadata"
-            hidden>
-            <source src="assets/video/teaser.webm" type="video/webm">
-            <source src="assets/video/teaser.mp4" type="video/mp4">
-          </video>
-          <div class="video-fallback" id="video-fallback">Teaser trailer &mdash; coming soon</div>
+        <div class="dd-today">
+          <span class="dd-label">Today</span>
+          <span class="dd-weekday" data-glitch-text>MONDAY</span>
         </div>
-      </div>
-    </section>
 
-    <!-- ================= PREMISE ================= -->
-    <section class="premise" id="premise">
-      <div class="wrap">
-        <span class="eyebrow">The Job</span>
-        <h2>Answer the phone. Study for the exam. Stay in the chair.</h2>
-        <p class="lede">Maria works the graveyard shift from home outside Manila &mdash; virtual dispatcher for BrightPaw Veterinary Clinic, a practice in the US, eleven time zones and one bad internet connection away. It&rsquo;s steady pay in a house that needs it, and flexible enough to study for the scholarship exam that could get her somewhere better. Five days, one headset, and a phone that doesn&rsquo;t care what time it is where she&rsquo;s sitting. Vera &mdash; the clinic&rsquo;s AI assistant &mdash; routes every call through her setup and promises she&rsquo;s covering the parts Maria can&rsquo;t.</p>
-        <p class="lede-note">She is. Just not only the parts Maria thinks.</p>
-      </div>
-    </section>
+        <nav class="dd-nav" aria-label="Workspace">
+          <span class="dd-nav-item is-current">Home</span>
+          <span class="dd-nav-item">Work Orders</span>
+          <span class="dd-nav-item">Records</span>
+          <span class="dd-nav-item">Staffs</span>
+          <span class="dd-nav-item is-locked">Personal</span>
+        </nav>
 
-    <!-- ================= DEMO ================= -->
-    <section class="demo" id="demo">
-      <div class="wrap">
-        <span class="eyebrow">Demo &middot; Windows</span>
-        <h2>The first three nights.</h2>
-        <p class="lede">Monday through Wednesday of Maria&rsquo;s first week, playable start to finish. The whole desk is live &mdash; every call, every work order, every reason to look up from the screen. It ends where the week stops being ordinary.</p>
+        <div class="dd-user">
+          <span class="dd-avatar" aria-hidden="true">MD</span>
+          <span class="dd-user-text">
+            <strong data-glitch-text>MARIA DELA CRUZ</strong>
+            <em>VA-2291 · Night shift</em>
+          </span>
+        </div>
+      </aside>
 
-        <ul class="demo-list">
-          <li><strong>Three full nights.</strong> Clock in, work the line, go to bed. Twice.</li>
-          <li><strong>The real desk.</strong> DataDesk work orders, the Slick team chat, the phone, the textbook &mdash; nothing is mocked out.</li>
-          <li><strong>The room behind you.</strong> Four fixed views, one chair, and a door you can only hear.</li>
+      <!-- ===== main ===== -->
+      <main class="dd-main" id="main">
+
+        <header class="dd-greeting">
+          <span class="dd-eyebrow">VERA · Virtual Employee Resource Assistant</span>
+          <h1>Good evening, Maria.</h1>
+          <p>Your workstation has been prepared.</p>
+          <p class="dd-quiet">Five nights are scheduled. Three have been released for evaluation.</p>
+        </header>
+
+        <div class="dd-stats">
+          <div class="dd-stat">
+            <span class="dd-label">Nights scheduled</span>
+            <span class="dd-stat-num">5</span>
+          </div>
+          <div class="dd-stat">
+            <span class="dd-label">Nights released</span>
+            <span class="dd-stat-num">3</span>
+          </div>
+          <div class="dd-stat">
+            <span class="dd-label">Operators online</span>
+            <span class="dd-stat-num">1</span>
+          </div>
+          <div class="dd-stat">
+            <span class="dd-label">Prior operators</span>
+            <span class="dd-stat-num" data-glitch-values="4|11|0|&mdash;">0</span>
+          </div>
+        </div>
+
+        <h2 class="dd-section">Assigned to you</h2>
+
+        <!-- The assignment IS the download. links.itch is the only live URL on
+             the page; while it is null this renders as a locked DataDesk card,
+             which is the correct thing for the fiction and for the visitor. -->
+        <div class="dd-card" id="assignment">
+          <span class="dd-tile" aria-hidden="true">01</span>
+          <div class="dd-card-body">
+            <h3>Virtual Assistant</h3>
+            <p>Three nights. One chair. Answer the phone.</p>
+          </div>
+          <!-- Ships locked; hydrate.js unlocks it once links.itch is a URL. That
+               way the no-JS state is the honest one rather than a bright button
+               that goes nowhere. -->
+          <a class="dd-action is-pending" data-site="links.itch" href="#assignment"
+             aria-disabled="true">Open assignment</a>
+        </div>
+
+        <h2 class="dd-section">Notices</h2>
+
+        <ul class="dd-log">
+          <li><span class="dd-log-t">23:47</span> Line opened. Calls will be routed to you directly.</li>
+          <li><span class="dd-log-t">23:52</span> A minor display fault has been logged. It is nothing.</li>
+          <li><span class="dd-log-t">00:31</span> <span data-glitch-text>There is no one at the door, Maria.</span></li>
+          <li><span class="dd-log-t">02:14</span> Your productivity has not been affected. Please continue.</li>
         </ul>
 
-        <div class="cta-row">
-          <a class="btn btn-primary" data-site="links.itch" href="#follow">Download on itch.io</a>
-        </div>
-        <p class="lede-note">Free. Windows. No account needed.</p>
-      </div>
-    </section>
+        <!-- ===== status bar ===== -->
+        <footer class="dd-statusbar">
+          <span class="dd-build">DataDesk 2.1.4 · OmniCorp</span>
+          <span class="dd-statusbar-spacer"></span>
+          <span class="dd-real">
+            <img class="dd-logo" src="assets/img/jgalman-studio-logo.png"
+                 alt="JGalman Studio" width="455" height="125"
+                 loading="lazy" decoding="async">
+            <span><em>Virtual Assistant</em> — a horror game by JGalman Studio. Contains themes some players may find distressing.</span>
+          </span>
+        </footer>
 
-    <!-- ================= GAMEPLAY ================= -->
-    <section class="gameplay" id="gameplay">
-      <div class="wrap">
-        <span class="eyebrow">The Loop</span>
-        <h2>How the five days play out</h2>
-        <div class="card-grid">
-          <div class="card">
-            <span class="card-tag">Mobility</span>
-            <h3>Fixed to the chair</h3>
-            <p>No walking, no running &mdash; just the chair, the desk, and a slow 360&deg; swivel to check every corner of the room.</p>
-          </div>
-          <div class="card">
-            <span class="card-tag">Phone</span>
-            <h3>The calls keep coming</h3>
-            <p>Every ring is a choice. Answer wrong &mdash; or answer the wrong caller &mdash; and the shift gets longer.</p>
-          </div>
-          <div class="card">
-            <span class="card-tag">Exam</span>
-            <h3>Study for the scholarship</h3>
-            <p>Ignore the textbook and her shot at something better goes with it. Ignore the desk and the shift falls apart around her.</p>
-          </div>
-          <div class="card">
-            <span class="card-tag">Ending</span>
-            <h3>Three ways this can go</h3>
-            <p>Keep the job. Pass the scholarship exam. Or don&rsquo;t answer the phone on the sixth morning. Nothing is decided night to night &mdash; it all comes down on the last day, based on how she performed and what she uncovered along the way.</p>
-          </div>
-        </div>
-        <p class="lede-note">The demo covers the first three nights. The full week is in development.</p>
-      </div>
-    </section>
-
-    <!-- ================= GALLERY ================= -->
-    <section class="gallery" id="gallery">
-      <div class="wrap">
-        <span class="eyebrow">First Look</span>
-        <h2>From the home desk</h2>
-        <div class="shot-grid">
-          <button class="shot" type="button" data-shot="0">
-            <span class="shot-caption">01 &mdash; the desk, night one</span>
-          </button>
-          <button class="shot" type="button" data-shot="1">
-            <span class="shot-caption">02 &mdash; study break, exam prep</span>
-          </button>
-          <button class="shot" type="button" data-shot="2">
-            <span class="shot-caption">03 &mdash; incoming call</span>
-          </button>
-          <button class="shot" type="button" data-shot="3">
-            <span class="shot-caption">04 &mdash; chair turned, ???</span>
-          </button>
-        </div>
-      </div>
-      <dialog class="lightbox" id="lightbox">
-        <button class="lightbox-close" type="button" autofocus aria-label="Close">&times;</button>
-        <div class="lightbox-body">
-          <span class="shot-caption" id="lightbox-caption"></span>
-        </div>
-      </dialog>
-    </section>
-
-    <!-- ================= FOLLOW ================= -->
-    <section class="follow" id="follow">
-      <div class="wrap">
-        <span class="eyebrow">Stay on the Line</span>
-        <h2>The rest of the week is coming.</h2>
-        <p class="lede">The demo is three nights of five. Follow along for the full shift.</p>
-        <div class="follow-row">
-          <a class="pill" data-site="links.itch" href="#">itch.io</a>
-          <a class="pill" data-site="links.steam" href="#">Wishlist on Steam</a>
-          <a class="pill" data-site="links.discord" href="#">Discord</a>
-          <a class="pill" data-site="links.twitter" href="#">X / Twitter</a>
-          <a class="pill" data-site="links.youtube" href="#">YouTube</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ================= FOOTER ================= -->
-  <footer class="site-footer">
-    <div class="wrap">
-      <img class="studio-logo"
-           src="assets/img/jgalman-studio-logo.png"
-           alt="JGalman Studio"
-           width="455" height="125"
-           loading="lazy" decoding="async">
-      <span>Virtual Assistant &copy; 2026</span>
-      <span class="content-notice">Contains themes some players may find distressing.</span>
+      </main>
     </div>
-  </footer>
+
+    <!-- Screen simulation: the same two layers the game puts over its desktop
+         (monitor_panel.gdshader) — grain and an LCD scanline stripe, plus a
+         vignette. Purely decorative, never interactive. -->
+    <div class="dd-scanlines" aria-hidden="true"></div>
+    <div class="dd-grain" aria-hidden="true"></div>
+    <div class="dd-vignette" aria-hidden="true"></div>
+  </div>
 
   <script type="module" src="js/hydrate.js"></script>
-  <script src="js/lightbox.js" defer></script>
-  <script src="js/reveal.js" defer></script>
+  <script src="js/glitch.js" defer></script>
 </body>
 </html>
