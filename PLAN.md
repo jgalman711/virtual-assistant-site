@@ -2,9 +2,9 @@
 
 One-page teaser site for the game **Virtual Assistant**.
 
-- **Status:** live at [jgalman711.github.io/virtual-assistant-site](https://jgalman711.github.io/virtual-assistant-site/) — Phases 1–4 shipped with placeholders; Phase 5 and the open decisions in §10 are still outstanding.
-- **Wireframe:** [`docs/wireframe.html`](docs/wireframe.html) (open in a browser) · [hosted copy](https://claude.ai/code/artifact/bfa983bd-758a-42a9-b899-0bbb7553155f)
-- **Last updated:** 2026-07-28
+- **Status:** live at [jgalman711.github.io/virtual-assistant-site](https://jgalman711.github.io/virtual-assistant-site/). **Repositioned 2026-08-01 from a wishlist teaser to a demo landing page** — the game's three-night demo is complete (`virtual-assistant` branch `demo-v1`, `AppConfig.IS_DEMO = true`), so the primary CTA is now *Play the Demo*, not *Wishlist*. Two things block launch: the itch.io URL (§10.2) and real screenshots (§8, Phase 3).
+- **Wireframe:** [`docs/wireframe.html`](docs/wireframe.html) (open in a browser) · [hosted copy](https://claude.ai/code/artifact/bfa983bd-758a-42a9-b899-0bbb7553155f) — predates the demo repositioning; the Demo section (§5, 02a) is not in it.
+- **Last updated:** 2026-08-01
 
 ---
 
@@ -173,13 +173,14 @@ Matches the approved wireframe. Section numbering is the wireframe's.
 
 | # | Section | Content | Notes |
 |---|---|---|---|
-| 00 | Nav | Wordmark, 4 anchors, wishlist CTA | Sticky; collapses to menu button < 768px |
-| 01 | Hero | Title, tagline, teaser video, 2 CTAs | Video is the thesis — it goes above the fold |
+| 00 | Nav | Wordmark, 5 anchors, demo CTA | Sticky; collapses to menu button < 768px |
+| 01 | Hero | Title, tagline, teaser video, 2 CTAs | Primary CTA is **Play the Demo**; secondary jumps to §02a |
 | 02 | Premise | The job, the setup, the hook line | Backstory stays off the page (see §9) |
-| 03 | Gameplay | 4 cards: chair, calls, exam, endings | Endings card carries the three-outcome framing |
+| 02a | **Demo** | What the three nights contain, download CTA | **Added 2026-08-01.** The conversion section — a playable build outranks a mailing list |
+| 03 | Gameplay | 4 cards: chair, calls, exam, endings | Endings card carries the three-outcome framing; closes on a line marking the demo as a slice of five nights |
 | 04 | Gallery | 4 screenshots, lightbox on click | Ship with 4; more is padding |
-| 05 | Follow | Wishlist pills + email capture | The conversion section |
-| 06 | Footer | Studio, copyright, contact, press kit | |
+| 05 | Follow | Store + social pills | Email capture cut — see §10.5 |
+| 06 | Footer | Studio, copyright, content notice | |
 
 ---
 
@@ -297,8 +298,8 @@ If we later want deploy previews on pull requests or a serverless endpoint for t
 
 ### Phase 3 — Assets
 - [x] Self-host fonts as `woff2` + `@font-face` — Space Grotesk (display) / Source Serif 4 (body) / JetBrains Mono (mono), resolving open decision #8
-- [ ] Encode teaser per §6 — blocked, no master footage exists yet; the hero gracefully shows a "coming soon" placeholder if the video fails to load
-- [ ] Screenshots exported as WebP, `width`/`height` set on every `<img>` — blocked, the game has no real screenshots yet; gallery ships with captioned placeholder tiles
+- [ ] Encode teaser per §6 — blocked, no master footage exists yet. **The hero ships showing the fallback and swaps the video in only on `loadedmetadata`** (2026-08-01) — it used to ship the video and fall back on `error`, which left an empty black box whenever the files were merely missing rather than broken. Dropping the encoded files into `assets/video/` is now the entire change
+- [ ] Screenshots exported as WebP, `width`/`height` set on every `<img>` — blocked, the demo has no captured screenshots yet; gallery ships with captioned placeholder tiles. **This is the weakest part of the page**: a demo landing page with no images of the game converts badly, and the demo is finished, so the shots are capturable today
 - [x] Favicon + `og:image` (1200×630) + Twitter card meta — provisional branded card, not final art direction
 
 ### Phase 4 — Polish
@@ -312,6 +313,14 @@ If we later want deploy previews on pull requests or a serverless endpoint for t
 - [x] Page weight under 2 MB excluding video (~276 KB currently)
 - [ ] Test in Chrome, Firefox, Safari (iOS Safari especially — autoplay rules are strictest there)
 - [x] Deploy per §7 — live at jgalman711.github.io/virtual-assistant-site
+
+### Phase 6 — Demo launch (2026-08-01)
+- [x] Reposition the page around the demo — nav/hero/follow CTAs, new §02a Demo section, "wishlist a future game" copy retired
+- [x] Fix the exam to match the game (open decision #9)
+- [x] Cut the email form (open decision #5) — markup, config key and CSS all removed, not just hidden
+- [ ] **Set `links.itch`** — the only thing standing between this page and a working download button
+- [ ] Capture demo screenshots and drop them into the gallery
+- [ ] Reset the demo build's debug flags before export — see the note below
 
 ---
 
@@ -331,24 +340,39 @@ Given the real subject matter, ship a content notice before launch — a discree
 
 Blocking items are marked. Everything else can ship as a placeholder.
 
-| # | Question | Blocks |
+| # | Question | Status |
 |---|---|---|
-| 1 | Studio / developer name | 🔴 footer, meta, `og:site_name` |
-| 2 | Release platform(s) — Steam, itch.io, both? | 🔴 the primary CTA |
-| 3 | Release window — or "Wishlist now" only | hero subline |
-| 4 | Which socials actually exist | follow section |
-| 5 | Email capture provider (Buttondown, ConvertKit, Formspree…) | 🔴 form `endpoint`; or cut the form for v1 |
-| 6 | Contact email | footer |
-| 7 | Dark-only, or both themes? | 🔴 `tokens.css` structure |
-| 8 | Typeface pair | 🔴 all of Phase 1 |
-| 9 | What exam is she studying for — nursing board, licensure, college entrance? | premise + gameplay copy |
-| 10 | Custom domain, or `github.io` subpath? | path strategy (§7) |
+| 1 | Studio / developer name | ✅ **JGalman Studio** — in `site.config.js` + `og:site_name` |
+| 2 | Release platform(s) | ✅ **itch.io**, free, Windows. 🔴 **The URL itself is still unset** — `links.itch` is `null`, so all four CTAs render disabled as "coming soon". One line to fill |
+| 3 | Release window | ✅ Not stated. The demo is the offer; `game.releaseWindow` stays `null` and the line hides itself |
+| 4 | Which socials actually exist | ⬜ All `null` → "coming soon" pills. Flip on individually as they appear |
+| 5 | Email capture provider | ✅ **Cut for v1.** The form, its config key and its CSS are deleted — a playable demo's own store page follows people better than a mailing list nobody has a reason to join yet |
+| 6 | Contact email | ⬜ None given; the footer's contact anchor was removed rather than left as a placeholder. Set `studio.email` to bring it back |
+| 7 | Dark-only, or both themes? | ✅ **Dark-only** — `tokens.css` has no light block and `html { color-scheme: dark }` declares it. A horror game committing to one world |
+| 8 | Typeface pair | ✅ Space Grotesk / Source Serif 4 / JetBrains Mono, self-hosted woff2 |
+| 9 | What exam is she studying for? | ✅ **A college scholarship exam**, sat the Saturday after the week. Not a decision after all — the game already answered it (`StudyManager`), and the site said "entrance exam" for weeks while the game said otherwise. Fixed 2026-08-01 |
+| 10 | Custom domain, or `github.io` subpath? | ⬜ Subpath for now. Every path in the repo is relative, so the move stays free |
 
-Item 9 is worth pinning down early: "entrance exam" is doing real characterization work — the specific exam tells players her age, her class position, and what she stands to lose. It's currently the vaguest line in otherwise concrete copy.
+**The live blocker is item 2's URL.** Everything else on this page either has an answer or degrades honestly without one.
 
 ---
 
-## 11. Local development
+## 11. The demo build (cross-repo note)
+
+The build this page links to lives in the **`virtual-assistant`** repo, branch **`demo-v1`** (`40e697c`, "demo version 1 complete"), gated by `AppConfig.IS_DEMO = true`: three nights, ending on the Day-3 reveal. Exported from the Godot editor — Windows Desktop is the only preset in `export_presets.cfg`, which is why this page says Windows.
+
+**Two debug values are still set to non-shipping numbers** in `scripts/AppConfig.gd`, both on that repo's own "reset before shipping" list. Neither breaks the build, and both change how a first-time player experiences it:
+
+| Const | Currently | Ships at | Why it matters for a demo specifically |
+|---|---|---|---|
+| `TUTORIAL_ENABLED` | `false` | `true` | Turns off the entire Day-1 onboarding — the opening help card and every desktop spotlight. The demo is the first thing anyone ever plays; this is exactly the audience the tutorial exists for |
+| `MISTAKE_THRESHOLD` | `5` | 10–25 | Mistakes before Maria is fired. At 5, a player still learning the intake cards can be fired inside the first night — and the firing ending is not what a demo should be showing off |
+
+Check both before exporting. The other flags on that list (`START_WEEKDAY`, `DEBUG_START_NIGHTMARE`, `DEBUG_SPAWN`, `CALL_PACE`, `FIRE_IMMEDIATELY`) are already at shipping values.
+
+---
+
+## 12. Local development
 
 ```bash
 cd ~/projects/virtual-assistant-site

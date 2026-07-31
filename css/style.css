@@ -197,6 +197,23 @@ section { padding: var(--space-5) 0; border-bottom: 1px solid var(--line); }
 .lede { font-size: var(--step-lg); max-width: 68ch; }
 .lede-note { font-family: var(--font-mono); font-size: var(--step-small); color: var(--ink-soft); }
 
+/* ===== Demo ===== */
+
+.demo-list {
+  list-style: none;
+  margin: var(--space-3) 0;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+  max-width: 68ch;
+}
+.demo-list li {
+  border-left: 2px solid var(--accent);
+  padding-left: var(--space-2);
+  color: var(--ink-soft);
+}
+.demo-list strong { color: var(--ink); font-family: var(--font-display); }
+
 /* ===== Gameplay ===== */
 
 .card-grid {
@@ -288,31 +305,6 @@ section { padding: var(--space-5) 0; border-bottom: 1px solid var(--line); }
   flex-wrap: wrap;
   gap: var(--space-2);
   margin: var(--space-3) 0;
-}
-.signup {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  max-width: 32rem;
-}
-.signup input {
-  flex: 1 1 14rem;
-  padding: 0.75em 1em;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: var(--font-body);
-}
-.signup button {
-  padding: 0.75em 1.4em;
-  border: 1px solid var(--accent);
-  border-radius: var(--radius);
-  background: var(--accent);
-  color: var(--accent-ink);
-  font-family: var(--font-display);
-  font-weight: 600;
-  cursor: pointer;
 }
 
 /* ===== Footer ===== */

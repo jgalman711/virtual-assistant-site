@@ -22,29 +22,16 @@ function hydrate() {
     }
   });
 
-  const signupForm = document.querySelector('.signup');
-  if (signupForm) {
-    if (SITE.newsletter.endpoint) {
-      signupForm.setAttribute('action', SITE.newsletter.endpoint);
-    } else {
-      signupForm.remove();
-    }
-  }
-
-  const watchCta = document.querySelector('[data-video-cta]');
-  if (watchCta && SITE.video.youtubeUrl) {
-    watchCta.href = SITE.video.youtubeUrl;
-    watchCta.target = '_blank';
-    watchCta.rel = 'noopener';
-  }
-
+  // The markup ships showing the fallback; the video only replaces it once the
+  // browser confirms it can actually play something. Missing files, an
+  // unsupported codec and a blocked request all leave the placeholder up.
   const video = document.getElementById('teaser');
   const videoFallback = document.getElementById('video-fallback');
   if (video && videoFallback) {
-    video.addEventListener('error', () => {
-      video.hidden = true;
-      videoFallback.hidden = false;
-    });
+    video.addEventListener('loadedmetadata', () => {
+      video.hidden = false;
+      videoFallback.hidden = true;
+    }, { once: true });
   }
 }
 

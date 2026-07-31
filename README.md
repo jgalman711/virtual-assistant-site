@@ -1,16 +1,26 @@
-# Virtual Assistant — Teaser Site
+# Virtual Assistant — Demo Site
 
-One-page static site for the game **Virtual Assistant**.
+One-page static site for the game **Virtual Assistant**, by JGalman Studio.
 
 Maria works the graveyard shift from home outside Manila, taking calls for a US
-veterinary clinic while studying for an entrance exam. Five days. One chair.
+veterinary clinic while studying for a college scholarship exam. Five days. One
+chair. The demo is the first three nights.
 
 ## Status
 
-Planning. No site code yet — see **[PLAN.md](PLAN.md)** for the full build and
-deployment plan.
+Live at
+[jgalman711.github.io/virtual-assistant-site](https://jgalman711.github.io/virtual-assistant-site/).
 
-- Approved wireframe: [`docs/wireframe.html`](docs/wireframe.html) — open it in a browser.
+Built and repositioned around the demo. **One thing blocks launch:** `links.itch`
+in [`js/site.config.js`](js/site.config.js) is still `null`, so every download
+button renders disabled as "coming soon". Set it to the itch.io URL and the page
+is done.
+
+Also outstanding: real screenshots (the gallery ships with placeholder tiles) and
+a teaser trailer (the hero shows a placeholder until video files exist).
+
+See **[PLAN.md](PLAN.md)** for the full build plan, the launch checklist
+(§8, Phase 6) and the demo build's own pre-export notes (§11).
 
 ## Stack
 
@@ -34,5 +44,8 @@ Two files, by design:
 |---|---|
 | `css/tokens.css` | every color, typeface, and size |
 | `js/site.config.js` | every URL, name, and placeholder value |
+
+A `null` link is meaningful: it renders a disabled "coming soon" pill rather than
+a dead link, so store and social links can be switched on one at a time.
 
 See [PLAN.md §4](PLAN.md) for details.

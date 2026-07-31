@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Virtual Assistant — a graveyard-shift horror game</title>
-  <meta name="description" content="Maria works the overnight line for a US veterinary clinic from home outside Manila, studying for an entrance exam between calls. Five days. One chair.">
+  <meta name="description" content="Maria works the overnight line for a US veterinary clinic from home outside Manila, studying for a scholarship exam between calls. Five days. One chair. Play the three-night demo.">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230b0e13'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%23c2452f'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JGalman Studio">
   <meta property="og:url" content="https://jgalman711.github.io/virtual-assistant-site/">
   <meta property="og:title" content="Virtual Assistant">
   <meta property="og:description" content="The clinic closes at six. The calls don't.">
@@ -35,10 +36,11 @@
         <summary aria-label="Open menu">Menu</summary>
         <nav class="nav-links" aria-label="Section index">
           <a href="#premise">Premise</a>
+          <a href="#demo">Demo</a>
           <a href="#gameplay">Gameplay</a>
           <a href="#gallery">Gallery</a>
           <a href="#follow">Follow</a>
-          <a class="btn btn-primary nav-cta" data-site="links.steam" href="#follow">Wishlist</a>
+          <a class="btn btn-primary nav-cta" data-site="links.itch" href="#demo">Play the Demo</a>
         </nav>
       </details>
     </div>
@@ -55,11 +57,14 @@
         <p class="release-window" data-site="game.releaseWindow" data-site-optional></p>
 
         <div class="cta-row">
-          <a class="btn btn-primary" data-video-cta href="#teaser">&#9654; Watch the Teaser</a>
-          <a class="btn btn-ghost is-pending" data-site="links.steam" href="#follow">Wishlist</a>
+          <a class="btn btn-primary" data-site="links.itch" href="#demo">Play the Demo</a>
+          <a class="btn btn-ghost" href="#demo">What&rsquo;s in the demo</a>
         </div>
 
         <div class="video-block">
+          <!-- The fallback is what ships until real footage exists. hydrate.js
+               swaps the video in only once it reports playable metadata, so
+               dropping the encoded files into assets/video/ is the whole change. -->
           <video
             id="teaser"
             poster="assets/img/poster.webp"
@@ -67,11 +72,12 @@
             muted
             loop
             playsinline
-            preload="none">
+            preload="metadata"
+            hidden>
             <source src="assets/video/teaser.webm" type="video/webm">
             <source src="assets/video/teaser.mp4" type="video/mp4">
           </video>
-          <div class="video-fallback" id="video-fallback" hidden>Teaser trailer &mdash; coming soon</div>
+          <div class="video-fallback" id="video-fallback">Teaser trailer &mdash; coming soon</div>
         </div>
       </div>
     </section>
@@ -81,8 +87,28 @@
       <div class="wrap">
         <span class="eyebrow">The Job</span>
         <h2>Answer the phone. Study for the exam. Stay in the chair.</h2>
-        <p class="lede">Maria works the graveyard shift from home outside Manila &mdash; virtual dispatcher for BrightPaw Veterinary Clinic, a practice in the US, eleven time zones and one bad internet connection away. It&rsquo;s steady pay in a house that needs it, and flexible enough to study for the entrance exam that could get her somewhere better. Five days, one headset, and a phone that doesn&rsquo;t care what time it is where she&rsquo;s sitting. Vera &mdash; the clinic&rsquo;s AI assistant &mdash; routes every call through her setup and promises she&rsquo;s covering the parts Maria can&rsquo;t.</p>
+        <p class="lede">Maria works the graveyard shift from home outside Manila &mdash; virtual dispatcher for BrightPaw Veterinary Clinic, a practice in the US, eleven time zones and one bad internet connection away. It&rsquo;s steady pay in a house that needs it, and flexible enough to study for the scholarship exam that could get her somewhere better. Five days, one headset, and a phone that doesn&rsquo;t care what time it is where she&rsquo;s sitting. Vera &mdash; the clinic&rsquo;s AI assistant &mdash; routes every call through her setup and promises she&rsquo;s covering the parts Maria can&rsquo;t.</p>
         <p class="lede-note">She is. Just not only the parts Maria thinks.</p>
+      </div>
+    </section>
+
+    <!-- ================= DEMO ================= -->
+    <section class="demo" id="demo">
+      <div class="wrap">
+        <span class="eyebrow">Demo &middot; Windows</span>
+        <h2>The first three nights.</h2>
+        <p class="lede">Monday through Wednesday of Maria&rsquo;s first week, playable start to finish. The whole desk is live &mdash; every call, every work order, every reason to look up from the screen. It ends where the week stops being ordinary.</p>
+
+        <ul class="demo-list">
+          <li><strong>Three full nights.</strong> Clock in, work the line, go to bed. Twice.</li>
+          <li><strong>The real desk.</strong> DataDesk work orders, the Slick team chat, the phone, the textbook &mdash; nothing is mocked out.</li>
+          <li><strong>The room behind you.</strong> Four fixed views, one chair, and a door you can only hear.</li>
+        </ul>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" data-site="links.itch" href="#follow">Download on itch.io</a>
+        </div>
+        <p class="lede-note">Free. Windows. No account needed.</p>
       </div>
     </section>
 
@@ -104,15 +130,16 @@
           </div>
           <div class="card">
             <span class="card-tag">Exam</span>
-            <h3>Study for the entrance exam</h3>
+            <h3>Study for the scholarship</h3>
             <p>Ignore the textbook and her shot at something better goes with it. Ignore the desk and the shift falls apart around her.</p>
           </div>
           <div class="card">
             <span class="card-tag">Ending</span>
             <h3>Three ways this can go</h3>
-            <p>Keep the job. Pass the entrance exam. Or don&rsquo;t answer the phone on the sixth morning. Nothing is decided night to night &mdash; it all comes down on the last day, based on how she performed and what she uncovered along the way.</p>
+            <p>Keep the job. Pass the scholarship exam. Or don&rsquo;t answer the phone on the sixth morning. Nothing is decided night to night &mdash; it all comes down on the last day, based on how she performed and what she uncovered along the way.</p>
           </div>
         </div>
+        <p class="lede-note">The demo covers the first three nights. The full week is in development.</p>
       </div>
     </section>
 
@@ -147,20 +174,16 @@
     <!-- ================= FOLLOW ================= -->
     <section class="follow" id="follow">
       <div class="wrap">
-        <span class="eyebrow">Stay in the Loop</span>
-        <h2>The line reopens soon.</h2>
-        <p class="lede">Wishlist now, or leave your email &mdash; first word goes out before the overnight shift starts.</p>
+        <span class="eyebrow">Stay on the Line</span>
+        <h2>The rest of the week is coming.</h2>
+        <p class="lede">The demo is three nights of five. Follow along for the full shift.</p>
         <div class="follow-row">
+          <a class="pill" data-site="links.itch" href="#">itch.io</a>
           <a class="pill" data-site="links.steam" href="#">Wishlist on Steam</a>
-          <a class="pill" data-site="links.itch" href="#">Follow on itch.io</a>
           <a class="pill" data-site="links.discord" href="#">Discord</a>
           <a class="pill" data-site="links.twitter" href="#">X / Twitter</a>
           <a class="pill" data-site="links.youtube" href="#">YouTube</a>
         </div>
-        <form class="signup" onsubmit="return false;">
-          <input type="email" placeholder="you@inbox.com" aria-label="Email address" required>
-          <button type="submit">Notify Me</button>
-        </form>
       </div>
     </section>
 
@@ -169,9 +192,8 @@
   <!-- ================= FOOTER ================= -->
   <footer class="site-footer">
     <div class="wrap">
-      <span data-site="studio.name">[STUDIO NAME]</span>
-      <span>&middot; Virtual Assistant &copy; 2026 &middot;</span>
-      <a data-site="studio.email" href="mailto:">[contact@email]</a>
+      <span data-site="studio.name">JGalman Studio</span>
+      <span>&middot; Virtual Assistant &copy; 2026</span>
       <span class="content-notice">Contains themes some players may find distressing.</span>
     </div>
   </footer>
