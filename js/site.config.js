@@ -1,15 +1,19 @@
-// The page has exactly one swappable value now. Everything else that used to
-// live here (studio name, tagline, video paths) is either in the HTML itself or
-// gone with the sections that read it.
+// Everything swappable on the page lives here.
 //
-// null renders the work order as LOCKED, which is a coherent thing for DataDesk
-// to show — so the page is honest either way, and the only edit needed to make
-// the download live is the line below.
-//
-// To add another link: give an element data-site="links.<key>" and add the key.
+// A null link renders its control LOCKED rather than dead — so the page is
+// honest before any of these exist, and switching one on is a one-line edit.
 
 export const SITE = {
   links: {
+    // The demo download. Primary CTA.
     itch: null,
+
+    // Steam store page for the full week. Powers the wishlist CTA.
+    steam: null,
+
+    // Trailer on YouTube. Used only as the fallback when no self-hosted video
+    // is present — a link out, never an embedded iframe, so nothing third-party
+    // loads (or tracks anyone) unless a visitor chooses to go there.
+    youtube: null,
   },
 };

@@ -33,7 +33,9 @@ Everything else stays in character. If the fiction and findability ever conflict
 - No cast/character section — the reveal stays in the game.
 - No live camera-feed motif. Maria works from home; there is no surveillance system in this story.
 - No framework, no bundler, no `node_modules` in the deploy output.
-- **No screenshots, no trailer, no gallery.** Cut with the redesign. A DataDesk terminal would not show you screenshots of itself, and the page is stronger for having nothing to look at but the work order.
+- No cast/character reveals beyond what §9 permits.
+
+> **Reversed 2026-08-01:** screenshots, a trailer and a wishlist CTA were briefly cut as non-goals during the terminal build, then added back — a game site needs them, and the DataDesk *theme* accommodates them fine where a DataDesk *replica* could not. They are framed in VERA's voice ("Orientation footage", "The workstation") rather than as marketing furniture.
 
 ---
 
@@ -120,25 +122,55 @@ export const SITE = { links: { itch: null } };
 
 ## 5. Page structure
 
-One screen. No scrolling on a desktop viewport, no anchors, no nav.
+One page, one column, no nav. In reading order:
 
-| Region | Content | Notes |
+| Section | Content | Notes |
 |---|---|---|
-| Titlebar | `DataDesk · BrightPaw Veterinary — Overnight Line`, ONLINE dot, window buttons | Chrome. Sells the frame in the first half-second |
-| Sidebar | OmniCorp mark · TODAY/weekday · nav (Home current, Personal locked) · user block | Nav items are `<span>`, not links — they go nowhere and must not pretend to |
-| Greeting | VERA's eyebrow, *"Good evening, Maria."*, two lines | Addressing the **visitor** as Maria is the move — it puts them in her chair |
-| Stat row | Nights scheduled 5 · Nights released 3 · Operators online 1 · Prior operators 0 | "Released" is the demo, stated in-fiction. "Prior operators" is the one that glitches |
-| Assigned to you | One work-order card = the download | The entire CTA. Locked while `links.itch` is null |
-| Notices | Four timestamped VERA lines | Two are verbatim from the game's own script |
-| Status bar | Build string · studio logo · the one plain sentence (§1) | |
+| Masthead | Wordmark + `OmniCorp · Overnight Staffing` | Two mono lines and a hairline. Sets the employer's voice before anything else |
+| Hero | VERA's byline, *"The position is remote. The hours are nights."*, the pitch, then the turn | The turn line — *"You will not be alone in it."* — gets its own beat |
+| Orientation footage | The trailer | Ships showing a placeholder; the video replaces it only on `loadedmetadata` (§6) |
+| The work | The premise, as a job description | |
+| What is expected of you | Four employment terms | Three reasonable, then *"If you hear something in the room, it is nothing. Continue."* |
+| The workstation | Four screenshots + lightbox | Each degrades to `NO IMAGE ON FILE` until its file exists (§6a) |
+| Evaluation period | Demo CTA + Steam wishlist | The demo is the primary action; wishlist is secondary and styled as such |
+| Footer | Studio logo, the one plain sentence | |
 
-**Layout is lifted from the game's `DataDeskHome`**, not invented: sidebar + main column, uppercase mono labels over big mono numbers, hairline section headers, tile-left/body/action-right cards. Colours come from `UITheme.gd`'s `COLOR_DD_*` values directly (§4a).
+**Buttons say what they do; VERA narrates around them.** "Wishlist on Steam" is legible as itself — the surrounding copy carries the character. Burying a store action inside the fiction would cost conversions for no gain.
+
+**The theme is DataDesk, not a replica of it.** Borrowed: the `COLOR_DD_*` palette, uppercase mono labels, hairline section rules, the steel-blue accent, and the single bright CTA colour used exactly once. Deliberately *not* borrowed: window chrome, sidebar, fake nav, user block, status bar — those make it a fake application rather than a site the same company would have built.
 
 ---
 
-## 6. Video pipeline — retired
+## 6. Media — trailer and screenshots
 
-There is no video on the site. The hero, the teaser and the whole encode pipeline went with the redesign (§1, Non-goals). The ffmpeg recipes are in this file's git history if a trailer is ever wanted for a store page.
+Neither exists yet. Both are wired so that **dropping the file in is the entire change** — no markup edit, no config, no placeholder to tear out.
+
+### 6a. How absence is handled
+
+| Asset | Expected path | Until it exists |
+|---|---|---|
+| Trailer | `assets/video/teaser.webm` + `.mp4`, poster `assets/img/poster.webp` | The block shows `ORIENTATION FOOTAGE · NOT YET AVAILABLE` on a hatched panel |
+| Screenshots | `assets/img/shots/shot-01.webp` … `shot-04.webp`, 16:9 | Each tile shows `NO IMAGE ON FILE`, holding its frame so the grid never collapses |
+
+The trailer ships **hidden** and is revealed on `loadedmetadata` — not hidden on `error`. That distinction matters: with files merely missing, browsers often never fire `error` at all, which is how the old build ended up rendering an empty black box.
+
+Screenshots use the mirror of that: `js/gallery.js` listens for `error`, and also checks `img.complete && img.naturalWidth === 0` for a file that already failed *before* the script ran, when the event has been and gone.
+
+If a YouTube trailer exists, set `links.youtube` and the placeholder becomes a link out to it. **Deliberately a link, never an embedded iframe** — an embed loads third-party code and sets cookies for every visitor whether or not they ever press play.
+
+### 6b. Encoding, when footage exists
+
+```bash
+ffmpeg -i master.mov -vf "scale=1920:-2" -c:v libx264 -profile:v high -crf 23 \
+  -preset slow -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 128k teaser.mp4
+
+ffmpeg -i master.mov -vf "scale=1920:-2" -c:v libvpx-vp9 -crf 33 -b:v 0 \
+  -row-mt 1 -c:a libopus -b:a 96k teaser.webm
+```
+
+`-movflags +faststart` is not optional — without it the browser downloads the whole file before the first frame.
+
+**Where the video lives:** self-host only if the final files stay under ~20 MB total (GitHub caps single files at 100 MB and Pages sites at ~1 GB, and every re-encode adds a permanent copy to git history). Otherwise put it on YouTube and set `links.youtube`.
 
 ---
 

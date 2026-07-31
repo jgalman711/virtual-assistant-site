@@ -13,10 +13,19 @@ wrong.
 what's deployed is the old marketing page. The rebuild is committed locally and
 held back for review.
 
-Blocking launch: `links.itch` in [`js/site.config.js`](js/site.config.js) is
-`null`, so the work order renders **LOCKED**. That's a coherent thing for
-DataDesk to show, so the page is honest either way — but there's no download
-until it's set.
+Everything swappable is in [`js/site.config.js`](js/site.config.js) — three
+links, all `null`, so all three controls render locked. The page is honest in
+that state; switching one on is a one-line edit.
+
+| Set this | To light up |
+|---|---|
+| `links.itch` | the demo download (primary CTA) |
+| `links.steam` | the wishlist button |
+| `links.youtube` | the trailer, if it lives on YouTube |
+
+Media drops in with no code change: `assets/video/teaser.{webm,mp4}` for the
+trailer, `assets/img/shots/shot-01..04.webp` for the screenshots. Until then each
+shows its own placeholder. See PLAN.md §6.
 
 **Unverified in a browser.** Nothing in the dev environment that built this can
 render a page, so the layout, the fonts and every glitch effect are untested

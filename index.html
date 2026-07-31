@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Virtual Assistant — a graveyard-shift horror game</title>
-  <!-- Meta stays plain and factual: it is what search results, link previews and
-       screen-reader page titles show, and none of it renders on the page. The
-       fiction owns what is visible; it should not own what is findable. -->
-  <meta name="description" content="A horror game. Maria works the overnight line for a US veterinary clinic from home outside Manila. Five nights. One chair. Three nights playable now.">
+  <!-- Metadata stays plain and factual. None of it renders on the page, and it
+       is what search results and link previews show. The fiction owns what is
+       visible; it should not own what is findable. -->
+  <meta name="description" content="A horror game. Nights on a remote support desk for a veterinary clinic eleven time zones away. Five nights. One chair. Three nights playable now.">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%230a0d14'/%3E%3Ccircle cx='8' cy='8' r='4' fill='%234e7c97'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
@@ -29,131 +29,145 @@
 </head>
 <body>
 
-  <a class="skip-link" href="#assignment">Skip to the download</a>
+  <a class="skip-link" href="#play">Skip to the download</a>
 
-  <div class="dd" id="app">
+  <div class="page" id="page">
 
-    <!-- ===== titlebar ===== -->
-    <div class="dd-titlebar">
-      <span class="dd-app-name">DataDesk</span>
-      <span class="dd-titlebar-sep">·</span>
-      <span class="dd-titlebar-ctx">BrightPaw Veterinary — Overnight Line</span>
-      <span class="dd-titlebar-spacer"></span>
-      <span class="dd-status"><i class="dd-dot"></i>ONLINE</span>
-      <span class="dd-winbtns" aria-hidden="true">&minus; &square; &times;</span>
-    </div>
+    <header class="masthead">
+      <span class="wordmark">Virtual Assistant</span>
+      <span class="masthead-tag">OmniCorp &middot; Overnight Staffing</span>
+    </header>
 
-    <div class="dd-body">
+    <main id="main">
 
-      <!-- ===== sidebar ===== -->
-      <aside class="dd-sidebar">
-        <div class="dd-brand">
-          <span class="dd-brand-mark">OC</span>
-          <span class="dd-brand-text">OmniCorp<em>DataDesk</em></span>
+      <!-- ===== hero ===== -->
+      <section class="hero">
+        <span class="speaker">VERA &mdash; Virtual Employee Resource Assistant</span>
+        <h1 data-glitch-tear>The position is remote.<br>The hours are nights.</h1>
+        <p class="lede">
+          You will take calls for a veterinary clinic eleven time zones from your desk.
+          The work is simple. Most people manage it.
+        </p>
+        <p class="lede-quiet" data-glitch-text>You will not be alone in it.</p>
+      </section>
+
+      <!-- ===== trailer =====
+           Ships showing the fallback. hydrate.js reveals the video only once the
+           browser reports it can actually play something, so missing or broken
+           files leave a clean placeholder instead of an empty black box. -->
+      <section class="block">
+        <h2 class="rule">Orientation footage</h2>
+        <div class="trailer">
+          <video id="trailer" poster="assets/img/poster.webp"
+                 controls muted loop playsinline preload="metadata" hidden>
+            <source src="assets/video/teaser.webm" type="video/webm">
+            <source src="assets/video/teaser.mp4" type="video/mp4">
+          </video>
+          <a class="trailer-fallback is-pending" id="trailer-fallback"
+             data-site="links.youtube" href="#" aria-disabled="true">Orientation footage</a>
         </div>
+        <p class="quiet small">Review before your first shift.</p>
+      </section>
 
-        <div class="dd-today">
-          <span class="dd-label">Today</span>
-          <span class="dd-weekday" data-glitch-text>MONDAY</span>
-        </div>
+      <!-- ===== the job ===== -->
+      <section class="block">
+        <h2 class="rule">The work</h2>
+        <p>
+          Clients ring in through the night. You book them, file what you are told
+          to file, and clock out when the batch is clear. Between calls the desk is
+          yours. Many of our assistants study. We encourage it.
+        </p>
+        <p class="quiet">
+          Five nights. One chair. The chair does not need to move &mdash; everything
+          you need is within reach of it.
+        </p>
+      </section>
 
-        <nav class="dd-nav" aria-label="Workspace">
-          <span class="dd-nav-item is-current">Home</span>
-          <span class="dd-nav-item">Work Orders</span>
-          <span class="dd-nav-item">Records</span>
-          <span class="dd-nav-item">Staffs</span>
-          <span class="dd-nav-item is-locked">Personal</span>
-        </nav>
-
-        <div class="dd-user">
-          <span class="dd-avatar" aria-hidden="true">MD</span>
-          <span class="dd-user-text">
-            <strong data-glitch-text>MARIA DELA CRUZ</strong>
-            <em>VA-2291 · Night shift</em>
-          </span>
-        </div>
-      </aside>
-
-      <!-- ===== main ===== -->
-      <main class="dd-main" id="main">
-
-        <header class="dd-greeting">
-          <span class="dd-eyebrow">VERA · Virtual Employee Resource Assistant</span>
-          <h1>Good evening, Maria.</h1>
-          <p>Your workstation has been prepared.</p>
-          <p class="dd-quiet">Five nights are scheduled. Three have been released for evaluation.</p>
-        </header>
-
-        <div class="dd-stats">
-          <div class="dd-stat">
-            <span class="dd-label">Nights scheduled</span>
-            <span class="dd-stat-num">5</span>
-          </div>
-          <div class="dd-stat">
-            <span class="dd-label">Nights released</span>
-            <span class="dd-stat-num">3</span>
-          </div>
-          <div class="dd-stat">
-            <span class="dd-label">Operators online</span>
-            <span class="dd-stat-num">1</span>
-          </div>
-          <div class="dd-stat">
-            <span class="dd-label">Prior operators</span>
-            <span class="dd-stat-num" data-glitch-values="4|11|0|&mdash;">0</span>
-          </div>
-        </div>
-
-        <h2 class="dd-section">Assigned to you</h2>
-
-        <!-- The assignment IS the download. links.itch is the only live URL on
-             the page; while it is null this renders as a locked DataDesk card,
-             which is the correct thing for the fiction and for the visitor. -->
-        <div class="dd-card" id="assignment">
-          <span class="dd-tile" aria-hidden="true">01</span>
-          <div class="dd-card-body">
-            <h3>Virtual Assistant</h3>
-            <p>Three nights. One chair. Answer the phone.</p>
-          </div>
-          <!-- Ships locked; hydrate.js unlocks it once links.itch is a URL. That
-               way the no-JS state is the honest one rather than a bright button
-               that goes nowhere. -->
-          <a class="dd-action is-pending" data-site="links.itch" href="#assignment"
-             aria-disabled="true">Open assignment</a>
-        </div>
-
-        <h2 class="dd-section">Notices</h2>
-
-        <ul class="dd-log">
-          <li><span class="dd-log-t">23:47</span> Line opened. Calls will be routed to you directly.</li>
-          <li><span class="dd-log-t">23:52</span> A minor display fault has been logged. It is nothing.</li>
-          <li><span class="dd-log-t">00:31</span> <span data-glitch-text>There is no one at the door, Maria.</span></li>
-          <li><span class="dd-log-t">02:14</span> Your productivity has not been affected. Please continue.</li>
+      <!-- ===== expectations ===== -->
+      <section class="block">
+        <h2 class="rule">What is expected of you</h2>
+        <ul class="terms">
+          <li>Answer every call that comes to your line.</li>
+          <li>Finish your work orders before you sleep.</li>
+          <li>Remain at your desk for the duration of the shift.</li>
+          <li data-glitch-text>If you hear something in the room, it is nothing. Continue.</li>
         </ul>
+      </section>
 
-        <!-- ===== status bar ===== -->
-        <footer class="dd-statusbar">
-          <span class="dd-build">DataDesk 2.1.4 · OmniCorp</span>
-          <span class="dd-statusbar-spacer"></span>
-          <span class="dd-real">
-            <img class="dd-logo" src="assets/img/jgalman-studio-logo.png"
-                 alt="JGalman Studio" width="455" height="125"
-                 loading="lazy" decoding="async">
-            <span><em>Virtual Assistant</em> — a horror game by JGalman Studio. Contains themes some players may find distressing.</span>
-          </span>
-        </footer>
+      <!-- ===== screenshots =====
+           Each figure degrades to a captioned placeholder if its file is absent,
+           so the real shots can be dropped into assets/img/shots/ with no markup
+           change. See js/gallery.js. -->
+      <section class="block">
+        <h2 class="rule">The workstation</h2>
+        <p class="quiet">Stills recorded during evaluation shifts. Nothing in them is unusual.</p>
+        <div class="shots">
+          <figure class="shot">
+            <img src="assets/img/shots/shot-01.webp" alt="The desk on the first night" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption>01 &mdash; Desk, first night</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/img/shots/shot-02.webp" alt="Reference material open beside the keyboard" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption>02 &mdash; Reference material</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/img/shots/shot-03.webp" alt="An incoming call on the desk phone" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption>03 &mdash; Incoming call</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/img/shots/shot-04.webp" alt="A still recorded from the workstation" width="1280" height="720" loading="lazy" decoding="async">
+            <figcaption data-glitch-text>04 &mdash; Unattributed</figcaption>
+          </figure>
+        </div>
+      </section>
 
-      </main>
-    </div>
+      <!-- ===== demo + wishlist ===== -->
+      <section class="block play" id="play">
+        <h2 class="rule">Evaluation period</h2>
+        <p>
+          Five nights are scheduled.
+          <strong><span data-glitch-values="Four|Two|None">Three</span> have been released for evaluation.</strong>
+          There is no charge, and no obligation to complete the week.
+        </p>
 
-    <!-- Screen simulation: the same two layers the game puts over its desktop
-         (monitor_panel.gdshader) — grain and an LCD scanline stripe, plus a
-         vignette. Purely decorative, never interactive. -->
-    <div class="dd-scanlines" aria-hidden="true"></div>
-    <div class="dd-grain" aria-hidden="true"></div>
-    <div class="dd-vignette" aria-hidden="true"></div>
+        <div class="cta-row">
+          <a class="cta is-pending" data-site="links.itch" href="#play" aria-disabled="true">Begin evaluation</a>
+          <a class="cta cta-quiet is-pending" data-site="links.steam" href="#play" aria-disabled="true">Wishlist on Steam</a>
+        </div>
+
+        <p class="quiet small">
+          Demo: free &middot; Windows &middot; no account required.
+          The remaining nights have not been scheduled.
+        </p>
+      </section>
+
+    </main>
+
+    <footer class="foot">
+      <img class="foot-logo" src="assets/img/jgalman-studio-logo.png"
+           alt="JGalman Studio" width="455" height="125" loading="lazy" decoding="async">
+      <p><em>Virtual Assistant</em> is a horror game by JGalman Studio.
+         Contains themes some players may find distressing.</p>
+    </footer>
+
   </div>
 
+  <!-- Screenshot lightbox. Native <dialog>: focus is trapped and Esc closes for
+       free, with no library and no focus-management code of our own. -->
+  <dialog class="lightbox" id="lightbox">
+    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <img id="lightbox-img" src="" alt="">
+    <p class="lightbox-cap" id="lightbox-cap"></p>
+  </dialog>
+
+  <!-- Screen simulation, kept faint: the page should feel like it is being read
+       off a monitor, not like an effect is happening to it. -->
+  <div class="fx-scanlines" aria-hidden="true"></div>
+  <div class="fx-grain" aria-hidden="true"></div>
+  <div class="fx-vignette" aria-hidden="true"></div>
+
   <script type="module" src="js/hydrate.js"></script>
+  <script src="js/gallery.js" defer></script>
   <script src="js/glitch.js" defer></script>
 </body>
 </html>

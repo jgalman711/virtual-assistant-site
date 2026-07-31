@@ -1,10 +1,16 @@
 /* ============================================================================
-   The page is DataDesk. Layout follows the game's DataDeskHome: titlebar,
-   sidebar (brand / today / nav / user), main column (greeting, stat row,
-   hairline section headers, tile-left cards).
+   A one-page site wearing DataDesk's skin — not a replica of the app.
 
-   Hard rule, unchanged: no hex codes in this file. Every colour resolves
-   through a token in tokens.css, so re-skinning the whole app is one file.
+   What it borrows: the COLOR_DD_* palette, the uppercase mono labels, hairline
+   section rules, the muted steel-blue accent, and the single bright CTA colour
+   that is the only saturated thing in the whole of DataDesk.
+
+   What it deliberately does NOT borrow: window chrome, sidebar, nav, user block,
+   status bar. Those make it a fake application. This is a page that looks like
+   it was built by the same company.
+
+   Hard rule, unchanged: no hex codes in this file. Every colour resolves through
+   a token in tokens.css.
    ========================================================================= */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -17,11 +23,11 @@ body {
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: var(--fs-md);
-  line-height: 1.55;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
-h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.2; }
+h1, h2 { margin: 0; font-weight: 700; line-height: 1.18; }
 p { margin: 0; }
 
 .skip-link {
@@ -37,268 +43,267 @@ p { margin: 0; }
 }
 .skip-link:focus { left: var(--sp-2); top: var(--sp-2); }
 
-:focus-visible {
-  outline: 2px solid var(--dd-accent);
-  outline-offset: 2px;
+:focus-visible { outline: 2px solid var(--dd-accent); outline-offset: 3px; }
+
+/* ===== page frame ===== */
+
+.page {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: var(--sp-4) var(--sp-3) var(--sp-5);
 }
 
-/* Shared label: the uppercase mono caption over every stat and field. */
-.dd-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-}
+/* ===== masthead ===== */
 
-/* ===== shell ===== */
-
-.dd {
-  position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+.masthead {
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-
-/* ===== titlebar ===== */
-
-.dd-titlebar {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding: var(--sp-1) var(--sp-2);
-  background: var(--dd-titlebar);
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-1) var(--sp-2);
+  padding-bottom: var(--sp-2);
   border-bottom: 1px solid var(--dd-row-hover);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--ink-dim);
-  white-space: nowrap;
 }
-.dd-app-name { color: var(--ink); letter-spacing: 0.04em; }
-.dd-titlebar-sep { opacity: 0.5; }
-.dd-titlebar-ctx { overflow: hidden; text-overflow: ellipsis; }
-.dd-titlebar-spacer { flex: 1; }
-.dd-status { display: flex; align-items: center; gap: var(--sp-1); letter-spacing: 0.12em; }
-.dd-dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--dd-ok);
-}
-.dd-winbtns { letter-spacing: 0.3em; opacity: 0.55; }
-
-/* ===== body split ===== */
-
-.dd-body {
-  flex: 1;
-  display: grid;
-  grid-template-columns: var(--sidebar-w) 1fr;
-  min-height: 0;
-}
-
-/* ===== sidebar ===== */
-
-.dd-sidebar {
-  background: var(--dd-sidebar);
-  border-right: 1px solid var(--dd-row-hover);
-  padding: var(--sp-3) var(--sp-2);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-}
-
-.dd-brand { display: flex; align-items: center; gap: var(--sp-2); }
-.dd-brand-mark {
-  display: grid;
-  place-items: center;
-  width: 26px; height: 26px;
-  border-radius: var(--radius);
-  background: var(--dd-tile);
-  color: var(--dd-accent);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-}
-.dd-brand-text {
-  display: flex;
-  flex-direction: column;
+.wordmark {
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
-  line-height: 1.25;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--ink);
 }
-.dd-brand-text em {
-  font-style: normal;
+.masthead-tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dd-lock-fg);
+  margin-left: auto;
+}
+
+/* ===== hero ===== */
+
+.hero { padding: var(--sp-5) 0 var(--sp-4); }
+
+/* VERA's byline. The one place the steel-blue accent appears as text. */
+.speaker {
+  display: block;
+  font-family: var(--font-mono);
   font-size: var(--fs-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-dim);
+  color: var(--dd-accent);
+  margin-bottom: var(--sp-3);
 }
 
-.dd-weekday {
-  font-family: var(--font-mono);
+.hero h1 {
+  font-size: var(--fs-hero);
+  letter-spacing: -0.01em;
+  margin-bottom: var(--sp-3);
+}
+
+.lede { font-size: var(--fs-lg); color: var(--ink); max-width: 34ch; }
+
+/* The line that turns. Given room of its own so it lands on its own beat. */
+.lede-quiet {
+  margin-top: var(--sp-3);
   font-size: var(--fs-lg);
-  letter-spacing: 0.08em;
-  color: var(--ink);
-}
-
-.dd-nav { display: flex; flex-direction: column; gap: 1px; }
-.dd-nav-item {
-  padding: var(--sp-1) var(--sp-2);
-  border-radius: var(--radius);
-  border-left: 2px solid transparent;
-  font-size: var(--fs-md);
-  color: var(--ink-dim);
-}
-.dd-nav-item.is-current {
-  background: var(--dd-row-hover);
-  border-left-color: var(--dd-primary);
-  color: var(--ink);
-}
-.dd-nav-item.is-locked { color: var(--dd-lock-fg); }
-
-.dd-user {
-  margin-top: auto;
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  padding-top: var(--sp-3);
-  border-top: 1px solid var(--dd-row-hover);
-}
-.dd-avatar {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 30px; height: 30px;
-  border-radius: 50%;
-  background: var(--dd-tile);
-  color: var(--dd-accent);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-}
-.dd-user-text { display: flex; flex-direction: column; min-width: 0; }
-.dd-user-text strong {
-  font-size: var(--fs-sm);
-  font-weight: 400;
-  color: var(--ink);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.dd-user-text em {
-  font-style: normal;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
   color: var(--ink-dim);
 }
 
-/* ===== main ===== */
+/* ===== blocks ===== */
 
-.dd-main {
-  padding: var(--sp-5) var(--sp-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--sp-4);
-  max-width: 940px;
-  width: 100%;
-  overflow-x: hidden;
-}
+.block { padding: var(--sp-4) 0; }
+.block p + p { margin-top: var(--sp-2); }
+.block p { max-width: 48ch; }
 
-.dd-eyebrow {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--dd-accent);
-  margin-bottom: var(--sp-2);
-}
-.dd-greeting h1 {
-  font-size: var(--fs-xl);
-  letter-spacing: 0.01em;
-  margin-bottom: var(--sp-2);
-}
-.dd-greeting p { color: var(--ink); }
-.dd-quiet { color: var(--ink-dim); font-size: var(--fs-sm); margin-top: var(--sp-1) !important; }
-
-/* stat row — label over a big mono number, per DataDeskHome's own layout */
-.dd-stats {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: var(--dd-row-hover);
-  border: 1px solid var(--dd-row-hover);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-@media (min-width: 720px) {
-  .dd-stats { grid-template-columns: repeat(4, 1fr); }
-}
-.dd-stat {
-  background: var(--dd-card);
-  padding: var(--sp-2) var(--sp-3);
-}
-.dd-stat-num {
-  display: block;
-  margin-top: var(--sp-1);
-  font-family: var(--font-mono);
-  font-size: var(--fs-stat);
-  line-height: 1;
-  color: var(--ink);
-}
-
-/* section header + hairline rule */
-.dd-section {
+/* DataDesk's hairline section header. */
+.rule {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   font-weight: 500;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--ink-dim);
-  margin-bottom: calc(var(--sp-3) * -1 + var(--sp-1));
+  margin-bottom: var(--sp-3);
 }
-.dd-section::after {
+.rule::after {
   content: '';
   flex: 1;
   height: 1px;
   background: var(--dd-row-hover);
 }
 
-/* work-order card: tile left, body, action right */
-.dd-card {
+.quiet { color: var(--ink-dim); }
+.small { font-family: var(--font-mono); font-size: var(--fs-xs); letter-spacing: 0.06em; }
+
+/* Terms of employment, read as a contract clause list. */
+.terms {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  border: 1px solid var(--dd-row-hover);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.terms li {
+  background: var(--dd-row);
+  padding: var(--sp-2) var(--sp-3);
+  color: var(--ink);
+}
+.terms li:nth-child(even) { background: var(--dd-card); }
+.terms li:last-child { color: var(--ink-dim); }
+
+/* ===== trailer ===== */
+
+.trailer {
+  position: relative;
+  border: 1px solid var(--dd-row-hover);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--dd-row);
+}
+.trailer video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--dd-row); }
+
+/* Placeholder and, when links.youtube is set, the actual link out. */
+.trailer-fallback {
   display: flex;
   align-items: center;
-  gap: var(--sp-3);
-  padding: var(--sp-3);
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dd-accent);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 22px,
+      rgb(255 255 255 / 0.012) 22px 44px
+    );
+}
+.trailer-fallback:hover { color: var(--ink); }
+.trailer-fallback.is-pending {
+  color: var(--dd-lock-fg);
+  pointer-events: none;
+  cursor: default;
+}
+.trailer-fallback.is-pending::after { content: ' \00B7 NOT YET AVAILABLE'; }
+
+/* ===== screenshots ===== */
+
+.shots {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+.shot {
+  margin: 0;
+  border: 1px solid var(--dd-row-hover);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--dd-row);
+  cursor: pointer;
+}
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+.shot:hover { border-color: var(--dd-primary); }
+.shot figcaption {
+  padding: var(--sp-1) var(--sp-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+  border-top: 1px solid var(--dd-row-hover);
+}
+
+/* No file behind it yet — hold the frame rather than collapsing the grid. */
+.shot.is-missing { cursor: default; }
+.shot.is-missing::before {
+  content: 'NO IMAGE ON FILE';
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.12em;
+  color: var(--dd-lock-fg);
+  background:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 22px,
+      rgb(255 255 255 / 0.012) 22px 44px
+    );
+}
+.shot.is-missing:hover { border-color: var(--dd-row-hover); }
+
+/* ===== lightbox ===== */
+
+.lightbox {
+  padding: 0;
+  border: 1px solid var(--dd-row-hover);
+  border-radius: var(--radius);
+  background: var(--dd-card);
+  color: var(--ink);
+  max-width: min(94vw, 1100px);
+  width: 100%;
+}
+.lightbox::backdrop { background: rgb(0 0 0 / 0.82); }
+.lightbox img { display: block; width: 100%; height: auto; }
+.lightbox-cap {
+  padding: var(--sp-2) var(--sp-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--ink-dim);
+}
+.lightbox-close {
+  position: absolute;
+  top: var(--sp-2);
+  right: var(--sp-2);
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid var(--dd-row-hover);
+  border-radius: var(--radius);
+  background: var(--dd-titlebar);
+  color: var(--ink);
+  font-size: var(--fs-lg);
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ===== the download ===== */
+
+.play {
+  margin-top: var(--sp-3);
+  padding: var(--sp-4);
   background: var(--dd-card);
   border: 1px solid var(--dd-row-hover);
   border-radius: var(--radius);
-  flex-wrap: wrap;
 }
-.dd-tile {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 42px; height: 42px;
-  border-radius: var(--radius);
-  background: var(--dd-tile);
-  color: var(--dd-accent);
-  font-family: var(--font-mono);
-  font-size: var(--fs-md);
-}
-.dd-card-body { flex: 1 1 14rem; min-width: 0; }
-.dd-card-body h3 { font-size: var(--fs-lg); margin-bottom: 2px; }
-.dd-card-body p { color: var(--ink-dim); font-size: var(--fs-sm); }
+.play strong { color: var(--ink); }
 
-/* The single bright element in the app — DataDesk's resume CTA colour. */
-.dd-action {
-  flex: none;
-  padding: 0.6em 1.2em;
+.cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
+}
+
+/* The one bright element on the page — DataDesk's resume-CTA colour, used for
+   the primary action only, the way the app uses it. The wishlist sits beside it
+   in the app's ordinary surface colours so the hierarchy is unambiguous. */
+.cta {
+  display: inline-block;
+  padding: 0.7em 1.5em;
   border: 1px solid var(--dd-cta-bg);
   border-radius: var(--radius);
   background: var(--dd-cta-bg);
@@ -306,111 +311,87 @@ p { margin: 0; }
   text-decoration: none;
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
 }
-.dd-action::after { content: ' \2192'; }
+.cta::after { content: ' \2192'; }
 
-/* No URL yet -> a locked work order, which is what DataDesk would show. */
-.dd-action.is-pending {
+.cta.is-pending {
   background: var(--dd-lock-bg);
   border-color: var(--dd-lock-bg);
   color: var(--dd-lock-fg);
   pointer-events: none;
   cursor: default;
 }
-.dd-action.is-pending::after { content: ' · LOCKED'; }
+.cta.is-pending::after { content: ' \00B7 NOT YET OPEN'; }
 
-/* notices */
-.dd-log {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--dd-row-hover);
-  border-radius: var(--radius);
-  overflow: hidden;
+/* Secondary action — same shape, ordinary surface, so it reads as the lesser
+   of the two without needing to be smaller or dimmer. */
+.cta-quiet {
+  background: transparent;
+  border-color: var(--dd-primary);
+  color: var(--ink);
 }
-.dd-log li {
-  padding: var(--sp-2) var(--sp-3);
-  background: var(--dd-row);
-  border-bottom: 1px solid var(--dd-row-hover);
-  font-size: var(--fs-sm);
-  color: var(--ink-dim);
-}
-.dd-log li:last-child { border-bottom: 0; }
-.dd-log li:nth-child(even) { background: var(--dd-card); }
-.dd-log-t {
-  display: inline-block;
-  min-width: 4.5em;
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
+.cta-quiet:hover { background: var(--dd-row-hover); }
+.cta-quiet.is-pending {
+  background: transparent;
+  border-color: var(--dd-lock-bg);
   color: var(--dd-lock-fg);
 }
 
-/* ===== status bar ===== */
+.play .small { margin-top: var(--sp-3); max-width: 40ch; }
 
-.dd-statusbar {
-  margin-top: auto;
-  padding-top: var(--sp-4);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--sp-2);
-  font-family: var(--font-mono);
-  font-size: var(--fs-xs);
-  color: var(--dd-lock-fg);
-}
-.dd-statusbar-spacer { flex: 1; }
-.dd-real {
+/* ===== footer ===== */
+
+.foot {
+  margin-top: var(--sp-5);
+  padding-top: var(--sp-3);
+  border-top: 1px solid var(--dd-row-hover);
   display: flex;
   align-items: center;
-  gap: var(--sp-2);
+  gap: var(--sp-3);
   flex-wrap: wrap;
-  max-width: 34rem;
-  color: var(--ink-dim);
-  line-height: 1.5;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--dd-lock-fg);
 }
-.dd-real em { font-style: italic; }
-.dd-logo { width: 108px; height: auto; opacity: 0.7; flex: none; }
+.foot p { max-width: 30rem; }
+.foot em { font-style: italic; color: var(--ink-dim); }
+.foot-logo { width: 96px; height: auto; opacity: 0.65; flex: none; }
 
 /* ===== screen simulation =====
-   Three fixed, non-interactive layers over everything, mirroring the game's
-   monitor_panel shader. Amplitudes are deliberately low: this should read as
-   a screen, not as an effect. */
+   Three fixed, non-interactive layers. Amplitudes are deliberately low: the
+   page should read as something on a monitor, not as an effect. */
 
-.dd-scanlines, .dd-grain, .dd-vignette {
+.fx-scanlines, .fx-grain, .fx-vignette {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 90;
 }
-.dd-scanlines {
+.fx-scanlines {
   background: repeating-linear-gradient(
     to bottom,
-    rgb(0 0 0 / 0.16) 0px,
-    rgb(0 0 0 / 0.16) 1px,
+    rgb(0 0 0 / 0.10) 0px,
+    rgb(0 0 0 / 0.10) 1px,
     transparent 1px,
     transparent 3px
   );
-  mix-blend-mode: multiply;
 }
-.dd-grain {
-  opacity: 0.05;
+.fx-grain {
+  opacity: 0.035;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.dd-vignette {
-  background: radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / 0.5) 100%);
+.fx-vignette {
+  background: radial-gradient(ellipse at center, transparent 58%, rgb(0 0 0 / 0.45) 100%);
 }
 
 /* ===== glitch =====
-   Driven by js/glitch.js, which adds these classes for a few hundred ms at a
-   time. Everything here is small-amplitude and short: no full-screen flashing,
-   no high-frequency strobing. See the note at the top of glitch.js. */
+   Driven by js/glitch.js. Everything here is small-amplitude and short: no
+   full-screen flashing, no high-frequency strobing. See glitch.js's header. */
 
-/* dd_jitter: the game's own tell — a brief decaying shake of the app surface. */
-.is-jitter { animation: dd-jitter 0.42s steps(2, end) 1; }
-@keyframes dd-jitter {
+.is-jitter { animation: fx-jitter 0.42s steps(2, end) 1; }
+@keyframes fx-jitter {
   0%   { transform: translate3d(0, 0, 0); }
   20%  { transform: translate3d(-2px, 1px, 0); }
   40%  { transform: translate3d(2px, -1px, 0); }
@@ -419,7 +400,6 @@ p { margin: 0; }
   100% { transform: translate3d(0, 0, 0); }
 }
 
-/* RGB split + slice, on one element at a time. */
 .is-tear { position: relative; }
 .is-tear::before,
 .is-tear::after {
@@ -427,20 +407,17 @@ p { margin: 0; }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  white-space: nowrap;
   overflow: hidden;
 }
-.is-tear::before { color: var(--glitch); transform: translateX(-2px); clip-path: inset(0 0 58% 0); opacity: 0.55; }
-.is-tear::after  { color: var(--dd-warn-text); transform: translateX(2px); clip-path: inset(62% 0 0 0); opacity: 0.55; }
+.is-tear::before { color: var(--glitch); transform: translateX(-2px); clip-path: inset(0 0 58% 0); opacity: 0.5; }
+.is-tear::after  { color: var(--dd-warn-text); transform: translateX(2px); clip-path: inset(62% 0 0 0); opacity: 0.5; }
 
-/* A scrambled character mid-corruption. */
-.dd-scramble { color: var(--glitch); }
+.fx-scramble { color: var(--glitch); }
 
-/* Very occasional, very brief drop of the whole surface. */
-.is-dropout { animation: dd-dropout 0.2s steps(3, end) 1; }
-@keyframes dd-dropout {
+.is-dropout { animation: fx-dropout 0.2s steps(3, end) 1; }
+@keyframes fx-dropout {
   0%, 100% { opacity: 1; filter: none; }
-  50%      { opacity: 0.82; filter: saturate(0.4); }
+  50%      { opacity: 0.85; filter: saturate(0.4); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -448,21 +425,13 @@ p { margin: 0; }
   .is-tear::before, .is-tear::after { display: none; }
 }
 
-/* ===== narrow screens ===== */
+/* ===== narrow ===== */
 
-@media (max-width: 719px) {
-  .dd-body { grid-template-columns: 1fr; }
-  .dd-sidebar {
-    border-right: 0;
-    border-bottom: 1px solid var(--dd-row-hover);
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-3);
-  }
-  .dd-nav { display: none; }
-  .dd-user { margin-top: 0; padding-top: 0; border-top: 0; }
-  .dd-today { margin-left: auto; text-align: right; }
-  .dd-main { padding: var(--sp-4) var(--sp-3); gap: var(--sp-3); }
-  .dd-titlebar-ctx { display: none; }
+@media (max-width: 560px) {
+  .page { padding: var(--sp-3) var(--sp-3) var(--sp-4); }
+  .shots { grid-template-columns: 1fr; }
+  .cta-row .cta { flex: 1 1 100%; text-align: center; }
+  .hero { padding: var(--sp-4) 0 var(--sp-3); }
+  .masthead-tag { margin-left: 0; }
+  .lede, .lede-quiet { font-size: var(--fs-md); }
 }

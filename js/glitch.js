@@ -22,7 +22,7 @@
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reduced.matches) return;
 
-  const app = document.getElementById('app');
+  const app = document.getElementById('page');
   if (!app) return;
 
   const GLYPHS = '▓▒░█▚▞╳/\\|_~^¬×0123456789ABCDEF';
@@ -92,10 +92,10 @@
     if (!options.length) { delete el.dataset.glitchBusy; return; }
 
     el.textContent = pick(options);
-    el.classList.add('dd-scramble');
+    el.classList.add('fx-scramble');
     setTimeout(() => {
       el.textContent = el.dataset.glitchOriginal;
-      el.classList.remove('dd-scramble');
+      el.classList.remove('fx-scramble');
       delete el.dataset.glitchBusy;
     }, rand(220, 700));
   }
@@ -128,10 +128,7 @@
 
   /* --- clocks ------------------------------------------------------------- */
 
-  const tearTargets = [
-    document.querySelector('.dd-greeting h1'),
-    ...document.querySelectorAll('.dd-log li > [data-glitch-text]'),
-  ].filter(Boolean);
+  const tearTargets = [...document.querySelectorAll('[data-glitch-tear]')];
 
   if (scrambleTargets.length) loop(() => scramble(pick(scrambleTargets)), 5200, 13000);
   if (valueTargets.length)    loop(() => flipValue(pick(valueTargets)),   7000, 17000);
