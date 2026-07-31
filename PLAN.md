@@ -2,7 +2,7 @@
 
 One-page teaser site for the game **Virtual Assistant**.
 
-- **Status:** live at [jgalman711.github.io/virtual-assistant-site](https://jgalman711.github.io/virtual-assistant-site/). **Repositioned 2026-08-01 from a wishlist teaser to a demo landing page** — the game's three-night demo is complete (`virtual-assistant` branch `demo-v1`, `AppConfig.IS_DEMO = true`), so the primary CTA is now *Play the Demo*, not *Wishlist*. Two things block launch: the itch.io URL (§10.2) and real screenshots (§8, Phase 3).
+- **Status:** 🔴 **NOT SERVING.** `jgalman711.github.io/virtual-assistant-site` returns Pages' "Site not found" because **the repo is private**, and Pages only serves private repos on a paid plan (§7). This was recorded as deployed and never was. Fix by making the repo public, or move to a host that serves private repos free (§7, Alternative). **Repositioned 2026-08-01 from a wishlist teaser to a demo landing page** — the game's three-night demo is complete (`virtual-assistant` branch `demo-v1`, `AppConfig.IS_DEMO = true`), so the primary CTA is now *Play the Demo*, not *Wishlist*. Two things block launch: the itch.io URL (§10.2) and real screenshots (§8, Phase 3).
 - **Wireframe:** [`docs/wireframe.html`](docs/wireframe.html) (open in a browser) · [hosted copy](https://claude.ai/code/artifact/bfa983bd-758a-42a9-b899-0bbb7553155f) — predates the demo repositioning; the Demo section (§5, 02a) is not in it.
 - **Last updated:** 2026-08-01
 
@@ -312,7 +312,7 @@ If we later want deploy previews on pull requests or a serverless endpoint for t
 - [ ] Lighthouse ≥ 95 on Performance and Accessibility — untestable in the dev environment that built this (no Chrome/Lighthouse available)
 - [x] Page weight under 2 MB excluding video (~276 KB currently)
 - [ ] Test in Chrome, Firefox, Safari (iOS Safari especially — autoplay rules are strictest there)
-- [x] Deploy per §7 — live at jgalman711.github.io/virtual-assistant-site
+- [ ] Deploy per §7 — **was ticked in error.** The push happened; the site never served. The repo is private and Pages requires public on a free plan, so the URL has always returned "Site not found". Verified 2026-08-01
 
 ### Phase 6 — Demo launch (2026-08-01)
 - [x] Reposition the page around the demo — nav/hero/follow CTAs, new §02a Demo section, "wishlist a future game" copy retired

@@ -8,10 +8,13 @@ chair. The demo is the first three nights.
 
 ## Status
 
-Live at
-[jgalman711.github.io/virtual-assistant-site](https://jgalman711.github.io/virtual-assistant-site/).
+**Not serving yet.** `jgalman711.github.io/virtual-assistant-site` returns
+"Site not found": this repo is private, and GitHub Pages only serves private
+repos on a paid plan. Make the repo public, or deploy to Cloudflare Pages /
+Netlify, which serve private repos on their free tiers. See
+[PLAN.md §7](PLAN.md).
 
-Built and repositioned around the demo. **One thing blocks launch:** `links.itch`
+Built and repositioned around the demo. **The other thing blocking launch:** `links.itch`
 in [`js/site.config.js`](js/site.config.js) is still `null`, so every download
 button renders disabled as "coming soon". Set it to the itch.io URL and the page
 is done.
