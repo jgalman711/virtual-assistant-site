@@ -317,4 +317,14 @@ section { padding: var(--space-5) 0; border-bottom: 1px solid var(--line); }
 }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-2); align-items: center; }
 .site-footer a { color: var(--ink-soft); }
+
+/* The mark is white-on-transparent, extracted from the studio's mockup render.
+   Held at 150px: the source is a blurred render, and above ~200px that softness
+   starts to show. width/height attributes on the <img> reserve the box. */
+.studio-logo {
+  width: 150px;
+  height: auto;
+  opacity: 0.8;
+}
+
 .content-notice { width: 100%; margin-top: var(--space-1); }
